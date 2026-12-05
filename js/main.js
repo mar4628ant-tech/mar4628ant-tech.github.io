@@ -977,7 +977,9 @@
 
   // ===== Aparecer al hacer scroll y etiquetas que se descifran =====
   if (!quieto && "IntersectionObserver" in window) {
-    const bloques = $$(".cabeza, .sobre-grid .ficha, .sobre-texto, .niveles, .ejemplos-cabeza, .flujo, .donde, .principios > .mini, .inventario, .estudio, .canales, .contacto-caja");
+    // En celular y tableta, Proyectos y Webs de ejemplo miden unas 2000 px: ahí aparece tarjeta por tarjeta, no el bloque entero
+    const angosta = matchMedia("(max-width: 899px)").matches;
+    const bloques = $$(".cabeza, .sobre-grid .ficha, .sobre-texto, " + (angosta ? ".niveles-paneles > *" : ".niveles") + ", .ejemplos-cabeza, .flujo, .donde, .principios > .mini, .inventario, .estudio, .canales, .pasos-titulo, .contacto-caja");
     bloques.forEach((el) => el.classList.add("revela"));
     $$(".filas, .pasos, .principios-lista, .atributos").forEach((l) => {
       Array.from(l.children).forEach((c, i) => { c.classList.add("revela"); c.style.setProperty("--d", Math.min(i, 6) * 90 + "ms"); });
@@ -988,7 +990,7 @@
       const el = x.target, d = parseFloat(el.style.getPropertyValue("--d")) || 0;
       el.classList.add("dentro");
       setTimeout(() => el.classList.remove("revela", "dentro"), 1000 + d + 300);
-    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0 });   // en cuanto asoma: con un porcentaje, lo muy alto dejaba un hueco vacío al bajar
     $$(".revela").forEach((el) => ioR.observe(el));
 
     const SIGNOS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/<>";
