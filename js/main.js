@@ -385,12 +385,6 @@
     caja.hidden = !alguno;
   });
 
-  const masProy = $("#masProyectos");
-  if (masProy) masProy.addEventListener("click", () => {
-    $(".niveles").classList.add("todos");
-    masProy.parentNode.hidden = true;
-    const quinto = $$(".nivel")[4]; if (quinto) quinto.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
 
   // Inventario de herramientas
   const pieInv = $("#invPie");

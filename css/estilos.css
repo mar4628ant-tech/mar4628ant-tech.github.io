@@ -159,6 +159,15 @@ html.con-pausa { overflow: hidden; }
 .rol b { color: var(--morado-txt); font-weight: 800; }
 .intro { margin-top: 18px; max-width: 46ch; font-size: 1.08rem; color: var(--texto-2); }
 .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+/* Laptops de poca altura (1366×768, 1280×720): que "Ver proyectos" y "Hablemos" se vean sin bajar */
+@media (min-width: 981px) and (max-height: 820px) {
+  .hero { padding-top: calc(env(safe-area-inset-top, 0px) + 108px); }
+  .hero-titulo { margin-top: 20px; }
+  .mm-grande { width: min(520px, 100%, 56vh); }
+  .rol { margin-top: 16px; }
+  .intro { margin-top: 12px; }
+  .acciones { margin-top: 22px; }
+}
 
 /* Consola */
 .consola { min-width: 0; background: var(--panel); border: 1px solid var(--linea-2); border-radius: var(--r); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(0, 0, 0, .4); }
@@ -284,7 +293,7 @@ html.con-pausa { overflow: hidden; }
 .nivel-arte.foto img { border-radius: 0; object-position: top center; }
 .nivel-arte.contener { padding: 10px; }
 .nivel-arte.contener img { object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .5)); }
-.mas-proy { display: none; }
+.mas-titulo { display: none; }
 .nivel-info { padding: clamp(22px, 3vw, 32px); }
 .nivel-info h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-top: 10px; }
 .nivel-info > p:not(.nv-tipo):not(.nv-enlaces) { margin-top: 12px; color: var(--texto-2); max-width: 60ch; }
@@ -303,6 +312,12 @@ html.con-pausa { overflow: hidden; }
 /* ===== Gaming & Creator ===== */
 .creator-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
 .estudio { min-width: 0; background: var(--panel); border: 1px solid var(--linea-2); border-radius: var(--r); padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 14px; }
+/* Etiqueta sobre el borde de las demos (IA y OBS): que no parezcan capturas */
+.pruebala { position: absolute; top: -12px; right: 16px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px;
+  background: var(--morado); color: #fff; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; pointer-events: none;
+  box-shadow: 0 6px 18px -6px rgba(124, 77, 255, .7); }
+.pruebala i { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pruebala 1.8s ease-out infinite; }
+@keyframes pruebala { from { box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); } to { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); } }
 .escenario { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 6px; overflow: hidden; background: var(--carbon); }
 .escena { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
 .escenario[data-escena="inicio"] .e-inicio, .escenario[data-escena="juego"] .e-juego, .escenario[data-escena="camara"] .e-camara, .escenario[data-escena="pausa"] .e-pausa { opacity: 1; }
@@ -410,14 +425,24 @@ html.con-pausa { overflow: hidden; }
   .contacto-caja { grid-template-columns: minmax(0, 1fr); }
   .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
 }
-/* En celular y tableta: los proyectos van uno tras otro (sin selector) */
+/* En celular y tableta: los 3 principales en grande y el resto (.secundario) en una lista compacta, sin dibujo */
 @media (min-width: 900px) { .nivel:not(.activo) { display: none; } .nivel { animation: aparece .3s ease; } }
 @media (max-width: 899px) {
   .niveles { grid-template-columns: minmax(0, 1fr); }
   .niveles-lista { display: none; }
-  .niveles-paneles { display: grid; gap: 18px; }
-  .niveles:not(.todos) .nivel:nth-child(n+5) { display: none; }
-  .niveles:not(.todos) + .mas-proy:not([hidden]) { display: flex; justify-content: center; margin-top: 18px; }
+  .niveles-paneles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .mas-titulo { display: block; margin: 18px 0 -6px; }
+  .nivel.secundario .nivel-arte { display: none; }
+  .nivel.secundario .nivel-info { padding: 18px 18px 20px; }
+  .nivel.secundario .nivel-info h3 { font-size: 1.15rem; margin-top: 6px; }
+  .nivel.secundario .nivel-info > p:not(.nv-tipo):not(.nv-enlaces) { margin-top: 6px; font-size: 15px; line-height: 1.5; }
+  .nivel.secundario .etiquetas { gap: 0; margin-top: 10px; }
+  .nivel.secundario .etiquetas li { padding: 0; border: 0; background: none; font-size: 12px; color: var(--texto-3); }
+  .nivel.secundario .etiquetas li + li::before { content: "·"; margin: 0 6px; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .niveles-paneles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .niveles-paneles > .nivel:not(.secundario), .mas-titulo { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .hero { padding-top: calc(env(safe-area-inset-top, 0px) + 112px); }
