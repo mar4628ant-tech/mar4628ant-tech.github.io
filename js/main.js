@@ -369,6 +369,39 @@
       $$(".nivel", bloque).forEach((n) => n.classList.toggle("activo", n.id === tab.getAttribute("aria-controls")));
     }, true);
   });
+  // Webs de ejemplo en celular y tableta: el CSS las pone en un carrusel de lado; aquí, las flechas, los puntos y «1 de 4»
+  const carril = $(".niveles-ejemplos .niveles-paneles"), carrusel = $(".carrusel-control");
+  if (carril && carrusel) {
+    const tarjetas = $$(".nivel", carril), puntos = $$(".carrusel-puntos i", carrusel), num = $(".carrusel-num b", carrusel);
+    const [btnAntes, btnDespues] = $$(".carrusel-btn", carrusel);
+    let pedido = 0;
+    // Las que se ven al menos en un 60 % (en tableta caben dos)
+    const visibles = () => {
+      const c = carril.getBoundingClientRect();
+      return tarjetas.map((t, i) => { const r = t.getBoundingClientRect(); return (Math.min(r.right, c.right) - Math.max(r.left, c.left)) / r.width >= 0.6 ? i : -1; }).filter((i) => i >= 0);
+    };
+    const marcar = () => {
+      pedido = 0;
+      if (getComputedStyle(carril).display !== "flex") return;   // en PC no hay carrusel
+      const v = visibles(), primero = v.length ? v[0] : 0, ultimo = v.length ? v[v.length - 1] : primero;
+      puntos.forEach((p, i) => p.classList.toggle("activo", v.includes(i)));
+      num.textContent = primero === ultimo ? primero + 1 : primero + 1 + "–" + (ultimo + 1);
+      const fin = carril.scrollWidth - carril.clientWidth;
+      btnAntes.disabled = carril.scrollLeft <= 2;
+      btnDespues.disabled = carril.scrollLeft >= fin - 2;
+      // Si la flecha con el foco se apaga al llegar a la orilla, el foco pasa a la otra
+      if (document.activeElement === btnDespues && btnDespues.disabled) btnAntes.focus();
+      if (document.activeElement === btnAntes && btnAntes.disabled) btnDespues.focus();
+    };
+    const pedir = () => { if (!pedido) pedido = requestAnimationFrame(marcar); };
+    carril.addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", pedir);
+    [btnAntes, btnDespues].forEach((b) => b.addEventListener("click", () => {
+      const v = visibles(), destino = Math.max(0, Math.min(tarjetas.length - 1, (v.length ? v[0] : 0) + Number(b.dataset.dir)));
+      carril.scrollTo({ left: tarjetas[destino].offsetLeft - tarjetas[0].offsetLeft, behavior: document.documentElement.classList.contains("quieto") ? "auto" : "smooth" });
+    }));
+    marcar();
+  }
   $$(".nivel[data-proyecto]").forEach((n) => {
     const datos = PROYECTOS[n.dataset.proyecto] || {};
     const nombre = $("h3", n).textContent;
@@ -977,9 +1010,10 @@
 
   // ===== Aparecer al hacer scroll y etiquetas que se descifran =====
   if (!quieto && "IntersectionObserver" in window) {
-    // En celular y tableta, Proyectos y Webs de ejemplo miden unas 2000 px: ahí aparece tarjeta por tarjeta, no el bloque entero
+    // En celular y tableta, Proyectos mide unas 2000 px: ahí aparece tarjeta por tarjeta, no el bloque entero.
+    // Webs de ejemplo es un carrusel de lado: aparece entero (sus tarjetas fuera de la pantalla nunca «asoman»).
     const angosta = matchMedia("(max-width: 899px)").matches;
-    const bloques = $$(".cabeza, .sobre-grid .ficha, .sobre-texto, " + (angosta ? ".niveles-paneles > *" : ".niveles") + ", .ejemplos-cabeza, .flujo, .donde, .principios > .mini, .inventario, .estudio, .canales, .pasos-titulo, .contacto-caja");
+    const bloques = $$(".cabeza, .sobre-grid .ficha, .sobre-texto, " + (angosta ? ".niveles:not(.niveles-ejemplos) .niveles-paneles > *, .niveles-ejemplos" : ".niveles") + ", .ejemplos-cabeza, .flujo, .donde, .principios > .mini, .inventario, .estudio, .canales, .pasos-titulo, .contacto-caja");
     bloques.forEach((el) => el.classList.add("revela"));
     $$(".filas, .pasos, .principios-lista, .atributos").forEach((l) => {
       Array.from(l.children).forEach((c, i) => { c.classList.add("revela"); c.style.setProperty("--d", Math.min(i, 6) * 90 + "ms"); });
@@ -1115,11 +1149,11 @@
     let hecho = false;
     (function cuenta() {
       if (hecho) return;
-      const t = Math.min(1, (performance.now() - t0 - 100) / 1000);
+      const t = Math.min(1, (performance.now() - t0 - 50) / 550);
       pc.textContent = Math.max(0, Math.round(t * 100)) + "%";
       if (t < 1) requestAnimationFrame(cuenta);
     })();
-    const reloj = setTimeout(cerrar, 1350);
+    const reloj = setTimeout(cerrar, 750);
     function cerrar() {
       if (hecho) return;
       hecho = true;
@@ -1128,7 +1162,7 @@
       raiz.classList.remove("con-arranque");
       lineasDeNuevo();
       document.removeEventListener("keydown", cerrar);
-      setTimeout(() => capa.remove(), 500);
+      setTimeout(() => capa.remove(), 350);
     }
     capa.addEventListener("click", cerrar);
     document.addEventListener("keydown", cerrar);

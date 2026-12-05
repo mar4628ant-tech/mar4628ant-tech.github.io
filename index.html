@@ -397,7 +397,8 @@
             <h3 id="tEjemplos">Webs de ejemplo</h3>
             <p>Negocios inventados para mostrar estilos distintos. Ábrelas: se usan en PC y en celular.</p>
           </div>
-          <!-- Mismo modelo que Proyectos: en PC, la lista a la izquierda y una web a la vez; en celular y tableta, todas seguidas.
+          <!-- Mismo modelo que Proyectos: en PC, la lista a la izquierda y una web a la vez; en celular y tableta, un carrusel
+               que se desliza de lado (.carrusel-control solo se ve ahí).
                Cada web se ve en una laptop y en un teléfono (capturas img/ej-*.webp y img/ej-*-cel.webp). -->
           <div class="niveles niveles-ejemplos">
             <div class="niveles-lista" role="tablist" aria-label="Webs de ejemplo" aria-orientation="vertical">
@@ -476,6 +477,11 @@
                   <p class="nv-enlaces"><a class="btn btn-chico" href="ejemplos/retro/index.html" data-modo="pc" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a><a class="btn btn-chico btn-borde ver-cel" href="ejemplos/retro/index.html" data-modo="celular" target="_blank" rel="noopener">Ver en celular</a></p>
                 </div>
               </article>
+            </div>
+            <div class="carrusel-control">
+              <button class="carrusel-btn" type="button" data-dir="-1" aria-label="Web anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <p class="carrusel-pos"><span class="carrusel-puntos" aria-hidden="true"><i class="activo"></i><i></i><i></i><i></i></span><span class="carrusel-num"><b>1</b> de 4</span></p>
+              <button class="carrusel-btn" type="button" data-dir="1" aria-label="Web siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
           </div>
         </div>

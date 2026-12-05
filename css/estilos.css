@@ -399,12 +399,12 @@ html.con-pausa { overflow: hidden; }
 .aviso.ver { opacity: 1; transform: translate(-50%, 0); }
 
 /* ===== Intro (una vez por visita) ===== */
-.arranque { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 22px; background: var(--carbon); transition: opacity .45s ease, visibility .45s; }
-.arranque .mm { width: min(260px, 60vw); color: var(--texto); clip-path: inset(0 100% 0 0); animation: revela .7s .1s cubic-bezier(.6, 0, .2, 1) forwards; }
-.arranque .mm-punto { opacity: 0; animation: enciende .2s .85s forwards; }
+.arranque { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 22px; background: var(--carbon); transition: opacity .3s ease, visibility .3s; }
+.arranque .mm { width: min(260px, 60vw); color: var(--texto); clip-path: inset(0 100% 0 0); animation: revela .45s .05s cubic-bezier(.6, 0, .2, 1) forwards; }
+.arranque .mm-punto { opacity: 0; animation: enciende .15s .5s forwards; }
 .arranque-linea { width: min(260px, 60vw); display: flex; justify-content: space-between; font: 500 12px var(--mono); letter-spacing: .14em; color: var(--texto-3); text-transform: uppercase; }
 .arranque-barra { width: min(260px, 60vw); height: 2px; background: var(--linea-2); overflow: hidden; }
-.arranque-barra i { display: block; height: 100%; background: var(--morado); box-shadow: 0 0 10px var(--morado); transform-origin: 0 50%; transform: scaleX(0); animation: llena 1s .1s ease-in-out forwards; }
+.arranque-barra i { display: block; height: 100%; background: var(--morado); box-shadow: 0 0 10px var(--morado); transform-origin: 0 50%; transform: scaleX(0); animation: llena .55s .05s ease-in-out forwards; }
 .arranque.fuera { opacity: 0; visibility: hidden; }
 .arranque-saltar { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid var(--linea-2); border-radius: 8px; font: 500 12px var(--mono); letter-spacing: .1em; color: var(--texto-2); cursor: pointer; }
 
@@ -573,12 +573,40 @@ html.quieto .equipo-cel:hover { translate: none; }
   .previa-marco.celular { background-image: none; }
   .previa-marco.celular iframe { left: 0; top: 0; width: 100%; height: 100%; translate: none; border-radius: 0; box-shadow: none; }
 }
-/* Tableta: las 4 webs de ejemplo en dos columnas (en Proyectos los 3 principales van a todo lo ancho) */
+/* Celular y tableta: las webs de ejemplo en un carrusel que se desliza de lado, con la siguiente asomando, en vez de cuatro
+   tarjetas seguidas hacia abajo (en PC siguen las pestañas). El carril llega a las orillas de la pantalla (--orilla = el margen de .envoltura). */
+.carrusel-control { display: none; }
+@media (max-width: 899px) {
+  .niveles-ejemplos { --orilla: 16px; }
+  .niveles-ejemplos .niveles-paneles { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * max(var(--orilla), env(safe-area-inset-left, 0px))) calc(-1 * max(var(--orilla), env(safe-area-inset-right, 0px)));
+    padding: 4px max(var(--orilla), env(safe-area-inset-right, 0px)) 6px max(var(--orilla), env(safe-area-inset-left, 0px));
+    scroll-padding-inline: max(var(--orilla), env(safe-area-inset-left, 0px)) max(var(--orilla), env(safe-area-inset-right, 0px)); }
+  .niveles-ejemplos .niveles-paneles::-webkit-scrollbar { display: none; }
+  .niveles-ejemplos .niveles-paneles > .nivel { flex: 0 0 86%; scroll-snap-align: start; grid-template-rows: auto 1fr; }
+  /* Tarjetas de la misma altura: el botón queda abajo en todas */
+  .niveles-ejemplos .nivel-info { display: flex; flex-direction: column; }
+  .niveles-ejemplos .nv-enlaces { margin-top: auto; padding-top: 22px; }
+  .carrusel-control { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .carrusel-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 8px; background: transparent; border: 1px solid var(--linea-2);
+    color: var(--texto-2); cursor: pointer; transition: color .2s, border-color .2s, opacity .2s; }
+  .carrusel-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .carrusel-btn:hover:not(:disabled) { color: var(--texto); border-color: rgba(160, 122, 255, .7); }
+  .carrusel-btn:disabled { opacity: .35; cursor: default; }
+  .carrusel-pos { display: flex; align-items: center; gap: 14px; font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--texto-3); }
+  .carrusel-num b { color: var(--texto); font-weight: 600; }
+  .carrusel-puntos { display: flex; gap: 6px; }
+  .carrusel-puntos i { width: 6px; height: 6px; border-radius: 99px; background: var(--linea-2); transition: width .25s, background-color .25s; }
+  .carrusel-puntos i.activo { width: 18px; background: var(--morado); box-shadow: 0 0 8px var(--morado); }
+  html.quieto .carrusel-puntos i, html.quieto .carrusel-btn { transition: none; }
+}
+/* Tableta: dos webs a la vista y la tercera asomando */
 @media (min-width: 600px) and (max-width: 899px) {
-  .niveles-ejemplos .niveles-paneles > .nivel { grid-column: auto; }
+  .niveles-ejemplos .niveles-paneles > .nivel { flex-basis: 46%; }
   .niveles-ejemplos .nivel-info { padding: 18px 18px 20px; }
   .niveles-ejemplos .nivel-info h4 { font-size: 1.2rem; }
 }
+@media (min-width: 700px) and (max-width: 899px) { .niveles-ejemplos { --orilla: 32px; } }
 
 /* ===== Botón de sonido ===== */
 .sonido-btn { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 8px; background: transparent; border: 1px solid var(--linea-2); color: var(--texto-3); cursor: pointer; transition: color .2s, border-color .2s, box-shadow .2s; }
