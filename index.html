@@ -397,56 +397,87 @@
             <h3 id="tEjemplos">Webs de ejemplo</h3>
             <p>Negocios inventados para mostrar estilos distintos. Ábrelas: se usan en PC y en celular.</p>
           </div>
-          <ul class="ejemplos-lista">
-          <li class="ejemplo ejemplo-grande">
-            <a class="ejemplo-ventana" href="ejemplos/tostadero/index.html" target="_blank" rel="noopener" aria-label="Abrir el ejemplo Tostadero">
-              <span class="ejemplo-barra" aria-hidden="true"><i></i><i></i><i></i><span>tostadero.ejemplo</span></span>
-              <img src="img/ej-tostadero.webp" width="960" height="600" loading="lazy" alt="Portada del ejemplo Tostadero: café de origen, tostado despacio">
-            </a>
-            <div class="ejemplo-info">
-              <p class="nv-tipo">Cafetería · editorial claro</p>
-              <h4>Tostadero</h4>
-              <p>Catálogo de café, citas de cata y visita. Serif de revista con colores de papel y cobre.</p>
-              <a class="ejemplo-abrir" href="ejemplos/tostadero/index.html" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a>
+          <!-- Mismo modelo que Proyectos: en PC, la lista a la izquierda y una web a la vez; en celular y tableta, todas seguidas.
+               Cada web se ve en una laptop y en un teléfono (capturas img/ej-*.webp y img/ej-*-cel.webp). -->
+          <div class="niveles niveles-ejemplos">
+            <div class="niveles-lista" role="tablist" aria-label="Webs de ejemplo" aria-orientation="vertical">
+              <button type="button" role="tab" id="et-tostadero" aria-controls="ep-tostadero" aria-selected="true"><span class="nv-tipo">Cafetería</span><span class="nv-nombre">Tostadero</span><span class="nv-pila">Editorial claro</span></button>
+              <button type="button" role="tab" id="et-barberia" aria-controls="ep-barberia" aria-selected="false" tabindex="-1"><span class="nv-tipo">Barbería</span><span class="nv-nombre">Barbería El Tranvía</span><span class="nv-pila">Clásico oscuro</span></button>
+              <button type="button" role="tab" id="et-taller" aria-controls="ep-taller" aria-selected="false" tabindex="-1"><span class="nv-tipo">Taller mecánico</span><span class="nv-nombre">Taller Cuatro Tiempos</span><span class="nv-pila">Ficha técnica</span></button>
+              <button type="button" role="tab" id="et-retro" aria-controls="ep-retro" aria-selected="false" tabindex="-1"><span class="nv-tipo">Portafolio</span><span class="nv-nombre">MM.exe</span><span class="nv-pila">Escritorio de los 90</span></button>
             </div>
-          </li>
-          <li class="ejemplo">
-            <a class="ejemplo-ventana" href="ejemplos/barberia/index.html" target="_blank" rel="noopener" aria-label="Abrir el ejemplo Barbería El Tranvía">
-              <span class="ejemplo-barra" aria-hidden="true"><i></i><i></i><i></i><span>barberia.ejemplo</span></span>
-              <img src="img/ej-barberia.webp" width="960" height="600" loading="lazy" alt="Portada del ejemplo Barbería El Tranvía, con letras grandes sobre fondo de madera oscura">
-            </a>
-            <div class="ejemplo-info">
-              <p class="nv-tipo">Barbería · clásico oscuro</p>
-              <h4>Barbería El Tranvía</h4>
-              <p>Servicios con precios en pizarrón, afeitado con toalla caliente, productos y membresía.</p>
-              <a class="ejemplo-abrir" href="ejemplos/barberia/index.html" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a>
+
+            <div class="niveles-paneles">
+              <article class="nivel activo" id="ep-tostadero" role="tabpanel" aria-labelledby="et-tostadero">
+                <div class="nivel-arte equipos">
+                  <a class="equipo-pc" href="ejemplos/tostadero/index.html" data-modo="pc" target="_blank" rel="noopener" tabindex="-1" aria-label="Ver Tostadero en PC">
+                    <span class="equipo-pantalla"><img src="img/ej-tostadero.webp" width="960" height="600" alt=""></span>
+                    <span class="equipo-base" aria-hidden="true"></span>
+                  </a>
+                  <a class="equipo-cel" href="ejemplos/tostadero/index.html" data-modo="celular" target="_blank" rel="noopener" tabindex="-1" aria-label="Ver Tostadero en celular">
+                    <img src="img/ej-tostadero-cel.webp" width="390" height="844" alt="">
+                  </a>
+                </div>
+                <div class="nivel-info">
+                  <p class="nv-tipo">Cafetería · editorial claro</p>
+                  <h4>Tostadero</h4>
+                  <p>Catálogo de café, citas de cata y visita. Serif de revista con colores de papel y cobre.</p>
+                  <p class="nv-enlaces"><a class="btn btn-chico" href="ejemplos/tostadero/index.html" data-modo="pc" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a><a class="btn btn-chico btn-borde ver-cel" href="ejemplos/tostadero/index.html" data-modo="celular" target="_blank" rel="noopener">Ver en celular</a></p>
+                </div>
+              </article>
+              <article class="nivel" id="ep-barberia" role="tabpanel" aria-labelledby="et-barberia">
+                <div class="nivel-arte equipos">
+                  <a class="equipo-pc" href="ejemplos/barberia/index.html" data-modo="pc" target="_blank" rel="noopener" tabindex="-1" aria-label="Ver Barbería El Tranvía en PC">
+                    <span class="equipo-pantalla"><img src="img/ej-barberia.webp" width="960" height="600" loading="lazy" alt=""></span>
+                    <span class="equipo-base" aria-hidden="true"></span>
+                  </a>
+                  <a class="equipo-cel" href="ejemplos/barberia/index.html" data-modo="celular" target="_blank" rel="noopener" tabindex="-1" aria-label="Ver Barbería El Tranvía en celular">
+                    <img src="img/ej-barberia-cel.webp" width="390" height="844" loading="lazy" alt="">
+                  </a>
+                </div>
+                <div class="nivel-info">
+                  <p class="nv-tipo">Barbería · clásico oscuro</p>
+                  <h4>Barbería El Tranvía</h4>
+                  <p>Servicios con precios en pizarrón, afeitado con toalla caliente, productos y membresía.</p>
+                  <p class="nv-enlaces"><a class="btn btn-chico" href="ejemplos/barberia/index.html" data-modo="pc" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a><a class="btn btn-chico btn-borde ver-cel" href="ejemplos/barberia/index.html" data-modo="celular" target="_blank" rel="noopener">Ver en celular</a></p>
+                </div>
+              </article>
+              <article class="nivel" id="ep-taller" role="tabpanel" aria-labelledby="et-taller">
+                <div class="nivel-arte equipos">
+                  <a class="equipo-pc" href="ejemplos/taller/index.html" data-modo="pc" target="_blank" rel="noopener" tabindex="-1" aria-label="Ver Taller Cuatro Tiempos en PC">
+                    <span class="equipo-pantalla"><img src="img/ej-taller.webp" width="960" height="600" loading="lazy" alt=""></span>
+                    <span class="equipo-base" aria-hidden="true"></span>
+                  </a>
+                  <a class="equipo-cel" href="ejemplos/taller/index.html" data-modo="celular" target="_blank" rel="noopener" tabindex="-1" aria-label="Ver Taller Cuatro Tiempos en celular">
+                    <img src="img/ej-taller-cel.webp" width="390" height="844" loading="lazy" alt="">
+                  </a>
+                </div>
+                <div class="nivel-info">
+                  <p class="nv-tipo">Taller mecánico · ficha técnica</p>
+                  <h4>Taller Cuatro Tiempos</h4>
+                  <p>Precios en filas, seguimiento del coche por folio y una cita que deja listo el mensaje de WhatsApp.</p>
+                  <p class="nv-enlaces"><a class="btn btn-chico" href="ejemplos/taller/index.html" data-modo="pc" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a><a class="btn btn-chico btn-borde ver-cel" href="ejemplos/taller/index.html" data-modo="celular" target="_blank" rel="noopener">Ver en celular</a></p>
+                </div>
+              </article>
+              <article class="nivel" id="ep-retro" role="tabpanel" aria-labelledby="et-retro">
+                <div class="nivel-arte equipos">
+                  <a class="equipo-pc" href="ejemplos/retro/index.html" data-modo="pc" target="_blank" rel="noopener" tabindex="-1" aria-label="Ver MM.exe en PC">
+                    <span class="equipo-pantalla"><img src="img/ej-retro.webp" width="960" height="600" loading="lazy" alt=""></span>
+                    <span class="equipo-base" aria-hidden="true"></span>
+                  </a>
+                  <a class="equipo-cel" href="ejemplos/retro/index.html" data-modo="celular" target="_blank" rel="noopener" tabindex="-1" aria-label="Ver MM.exe en celular">
+                    <img src="img/ej-retro-cel.webp" width="390" height="844" loading="lazy" alt="">
+                  </a>
+                </div>
+                <div class="nivel-info">
+                  <p class="nv-tipo">Portafolio · escritorio de los 90</p>
+                  <h4>MM.exe</h4>
+                  <p>Otra versión de mi portafolio: ventanas, íconos y sonidos de computadora vieja, con cinco paletas.</p>
+                  <p class="nv-enlaces"><a class="btn btn-chico" href="ejemplos/retro/index.html" data-modo="pc" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a><a class="btn btn-chico btn-borde ver-cel" href="ejemplos/retro/index.html" data-modo="celular" target="_blank" rel="noopener">Ver en celular</a></p>
+                </div>
+              </article>
             </div>
-          </li>
-          <li class="ejemplo">
-            <a class="ejemplo-ventana" href="ejemplos/taller/index.html" target="_blank" rel="noopener" aria-label="Abrir el ejemplo Taller Cuatro Tiempos">
-              <span class="ejemplo-barra" aria-hidden="true"><i></i><i></i><i></i><span>taller.ejemplo</span></span>
-              <img src="img/ej-taller.webp" width="960" height="600" loading="lazy" alt="Portada del ejemplo Taller Cuatro Tiempos: «Primero te decimos qué tiene. Luego tú decides qué se arregla», junto a una orden de servicio">
-            </a>
-            <div class="ejemplo-info">
-              <p class="nv-tipo">Taller mecánico · ficha técnica</p>
-              <h4>Taller Cuatro Tiempos</h4>
-              <p>Precios en filas, seguimiento del coche por folio y una cita que deja listo el mensaje de WhatsApp.</p>
-              <a class="ejemplo-abrir" href="ejemplos/taller/index.html" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          <li class="ejemplo ejemplo-grande ejemplo-invertido">
-            <a class="ejemplo-ventana" href="ejemplos/retro/index.html" target="_blank" rel="noopener" aria-label="Abrir el ejemplo MM.exe">
-              <span class="ejemplo-barra" aria-hidden="true"><i></i><i></i><i></i><span>retro.ejemplo</span></span>
-              <img src="img/ej-retro.webp" width="960" height="600" loading="lazy" alt="Portada del portafolio retro MM.exe con una ventana de perfil">
-            </a>
-            <div class="ejemplo-info">
-              <p class="nv-tipo">Portafolio · escritorio de los 90</p>
-              <h4>MM.exe</h4>
-              <p>Otra versión de mi portafolio: ventanas, íconos y sonidos de computadora vieja, con cinco paletas.</p>
-              <a class="ejemplo-abrir" href="ejemplos/retro/index.html" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-          </ul>
+          </div>
         </div>
       </div>
     </section>

@@ -280,6 +280,7 @@
       const a = e.target.closest('a[href^="ejemplos/"]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      if (a.dataset.modo) ponerModo(a.dataset.modo);   // laptop o "Abrir ejemplo": PC; teléfono o "Ver en celular": celular
       abrirVisor(a.getAttribute("href"), a);
     });
   }
@@ -360,14 +361,15 @@
     onda.innerHTML = html;
   }
 
-  // Proyectos
-  const listaProy = $(".niveles-lista");
-  if (listaProy) {
-    pestanas(listaProy, (tab) => {
-      $$(".nivel").forEach((n) => n.classList.toggle("activo", n.id === tab.getAttribute("aria-controls")));
+  // Proyectos y webs de ejemplo: cada lista cambia solo los paneles de su bloque
+  $$(".niveles").forEach((bloque) => {
+    const lista = $(".niveles-lista", bloque);
+    if (!lista) return;
+    pestanas(lista, (tab) => {
+      $$(".nivel", bloque).forEach((n) => n.classList.toggle("activo", n.id === tab.getAttribute("aria-controls")));
     }, true);
-  }
-  $$(".nivel").forEach((n) => {
+  });
+  $$(".nivel[data-proyecto]").forEach((n) => {
     const datos = PROYECTOS[n.dataset.proyecto] || {};
     const nombre = $("h3", n).textContent;
     if (datos.captura) {
@@ -529,7 +531,7 @@
   });
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     let tPaso = 0, encima = null;
-    const VIVOS = '.btn, .enlaces a, [role="tab"], #slots button, .escenas button, .ejemplo-ventana, .ejemplo-abrir, .canal, .redes a, .sonido-btn, .marca, .pausa-sonido, .flujo-chips button, .donde-opciones button, .previa-modos button';
+    const VIVOS = '.btn, .enlaces a, [role="tab"], #slots button, .escenas button, .equipo-pc, .equipo-cel, .canal, .redes a, .sonido-btn, .marca, .pausa-sonido, .flujo-chips button, .donde-opciones button, .previa-modos button';
     document.addEventListener("pointerover", (e) => {
       const el = e.target.closest(VIVOS);
       if (!el || el === encima) return;
@@ -977,7 +979,7 @@
   if (!quieto && "IntersectionObserver" in window) {
     const bloques = $$(".cabeza, .sobre-grid .ficha, .sobre-texto, .niveles, .ejemplos-cabeza, .flujo, .donde, .principios > .mini, .inventario, .estudio, .canales, .contacto-caja");
     bloques.forEach((el) => el.classList.add("revela"));
-    $$(".filas, .pasos, .principios-lista, .ejemplos-lista, .atributos").forEach((l) => {
+    $$(".filas, .pasos, .principios-lista, .atributos").forEach((l) => {
       Array.from(l.children).forEach((c, i) => { c.classList.add("revela"); c.style.setProperty("--d", Math.min(i, 6) * 90 + "ms"); });
     });
     const ioR = new IntersectionObserver((en) => en.forEach((x) => {
@@ -1033,7 +1035,7 @@
 
   // ===== Con mouse: luz que sigue al cursor, paneles que se inclinan y botones con imán =====
   if (!quieto && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    $$(".consola, .ficha, .nivel, .inventario, .estudio, .flujo, .donde, .contacto-caja, .ejemplo-ventana").forEach((el) => el.classList.add("foco"));
+    $$(".consola, .ficha, .nivel, .inventario, .estudio, .flujo, .donde, .contacto-caja").forEach((el) => el.classList.add("foco"));
     $$(".ficha, .consola").forEach((el) => el.classList.add("inclina"));
     let ev = null, pendM = false, inclinado = null, iman = null;
     const soltar = () => {
