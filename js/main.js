@@ -34,7 +34,6 @@
     tostadero: { captura: "", demo: "ejemplos/tostadero/index.html", repo: "" },  // ya tiene foto
     monitor:   { captura: "", demo: "", repo: "" },  // Monitor MM-14 (ya tiene foto)
     obs:       { captura: "", demo: "", repo: "" },  // Control de OBS (C#)
-    rfid:      { captura: "", demo: "", repo: "" },  // Control de acceso RFID (ESP32)
     movil:     { captura: "", demo: "", repo: "" },  // Experiencia móvil (Flutter)
     crud:      { captura: "", demo: "", repo: "" }   // Sistema de gestión CRUD (Laravel)
   };
