@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tostadero · Ejemplo de diseño</title>
+<meta name="description" content="Lotes pequeños de productores que conocemos por nombre. Tostamos para que notes el origen en la taza, no el tueste.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  --color-tueste: #2E2119;
+  --color-papel: #F5EEE3;
+  --color-cobre: #954C22;
+  --color-linea: #D6C7AF;
+
+  --radius: 2px;
+  --rule: 1px solid var(--color-linea);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --space-gutter: 16px;
+  --max-width: 1200px;
+  --size-texto: 1.0625rem;
+  --touch: 44px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-tueste: #F5EEE3;
+    --color-papel: #1F1813;
+    --color-cobre: #D9915F;
+    --color-linea: #4A3B2E;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-tueste: #F5EEE3;
+  --color-papel: #1F1813;
+  --color-cobre: #D9915F;
+  --color-linea: #4A3B2E;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--color-papel); -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-papel);
+  color: var(--color-tueste);
+  font-family: var(--font-text);
+  font-size: var(--size-texto);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 1.05; }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0; }
+
+a {
+  color: var(--color-cobre);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--color-cobre); outline-offset: 3px; }
+
+.contenedor {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar {
+  position: absolute;
+  left: var(--space-gutter);
+  top: -100px;
+  z-index: 10;
+  padding: 12px 16px;
+  background: var(--color-cobre);
+  color: var(--color-papel);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+.saltar:focus { top: 8px; }
+
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Cabecera y menú ---------- */
+.cabecera { border-bottom: var(--rule); }
+.cabecera .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-block: 8px;
+}
+.marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--color-tueste);
+  text-decoration: none;
+}
+.menu-btn {
+  display: none;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-tueste);
+  background: transparent;
+  border: 1px solid var(--color-tueste);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.js .menu-btn { display: inline-flex; }
+.site-nav { width: 100%; }
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: var(--color-tueste);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.js .site-nav { display: none; }
+.js .site-nav.abierta { display: block; border-top: var(--rule); }
+
+/* ---------- Botones y campos ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-papel);
+  background: var(--color-cobre);
+  border: 1px solid var(--color-cobre);
+  border-radius: var(--radius);
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton:hover { text-decoration: underline; }
+
+.boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-tueste);
+  background: transparent;
+  border: 1px solid var(--color-tueste);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.boton-secundario:hover { text-decoration: underline; }
+
+.enlace-secundario {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}
+
+.etiqueta {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-cobre);
+}
+
+.numero {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-cobre);
+}
+
+.microcopy { margin-top: 16px; font-size: 0.9375rem; }
+
+/* ---------- 01. Portada ---------- */
+.portada { padding-block: 40px 64px; }
+.portada .contenedor { display: grid; gap: 32px; }
+.portada .texto { animation: entrada 0.6s ease-out both; }
+.portada h1 { margin-top: 12px; }
+.subtitulo { margin-top: 20px; font-size: 1.1875rem; max-width: 34em; }
+.acciones { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.acciones .boton { width: 100%; }
+.nota { margin-top: 16px; font-size: 0.9375rem; }
+
+.foto { margin: 0; }
+.foto-marco {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 4 / 5;
+  padding: 16px;
+  background: var(--color-linea);
+  border-radius: var(--radius);
+}
+.foto-etiqueta {
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  background: var(--color-papel);
+  border: var(--rule);
+  border-radius: var(--radius);
+}
+
+/* ---------- Secciones comunes ---------- */
+.seccion { padding-block: 64px; }
+.cabecera-seccion { display: flex; align-items: baseline; gap: 16px; }
+
+/* ---------- 02. El tostado ---------- */
+.tostado .contenedor { display: grid; gap: 32px; }
+.cuerpo { max-width: 36em; }
+.cita { margin: 0; border-top: var(--rule); padding-top: 24px; }
+.cita blockquote { margin: 0; }
+.cita p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.2;
+}
+.cita figcaption { margin-top: 12px; font-size: 0.9375rem; }
+
+/* ---------- 03. En grano ---------- */
+.nota-equipo {
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--color-cobre);
+  font-size: 0.9375rem;
+}
+.catalogo {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  border-bottom: var(--rule);
+}
+.fila {
+  display: grid;
+  gap: 8px;
+  padding-block: 24px;
+  border-top: var(--rule);
+}
+.fila h3 { font-size: 1.5rem; }
+.precio { font-weight: 700; }
+.fila .boton,
+.fila .boton-secundario { width: 100%; margin-top: 8px; white-space: normal; }
+.pie-catalogo { margin-top: 24px; font-size: 0.9375rem; }
+
+/* ---------- 04. Cata (banda oscura, invierte en modo oscuro) ---------- */
+.banda {
+  padding-block: 72px;
+  background: var(--color-tueste);
+  color: var(--color-papel);
+}
+.banda .etiqueta { color: var(--color-papel); }
+.banda h2 { font-size: clamp(2.25rem, 6vw, 4.5rem); margin-top: 12px; }
+.banda p { max-width: 36em; }
+.banda .cuerpo-banda { margin-top: 20px; }
+.banda .datos { margin-top: 20px; font-weight: 700; }
+.banda .boton { width: 100%; margin-top: 28px; }
+.banda .microcopy { margin-top: 12px; }
+.banda :focus-visible { outline-color: var(--color-papel); }
+
+/* ---------- 05. En casa ---------- */
+.pasos {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  border-bottom: var(--rule);
+}
+.pasos li {
+  display: grid;
+  gap: 8px 16px;
+  padding-block: 24px;
+  border-top: var(--rule);
+}
+.paso-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1;
+  color: var(--color-cobre);
+}
+.pasos h3 { font-size: 1.5rem; }
+.paso-texto p { margin-top: 8px; }
+.nota-final { margin-top: 24px; }
+.nota-final + p { margin-top: 12px; }
+
+/* ---------- 06. Visita y cita ---------- */
+.visita h2 { margin-bottom: 32px; }
+.visita-grid { display: grid; gap: 40px; }
+.datos-tienda { margin: 0; }
+.datos-tienda > div + div { margin-top: 20px; }
+.datos-tienda dt { font-weight: 700; }
+.datos-tienda dd { margin: 4px 0 0; }
+
+.formulario { width: 100%; }
+.campo { display: grid; gap: 6px; margin-bottom: 20px; }
+.campo label { font-weight: 700; }
+.campo input,
+.campo textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--color-tueste);
+  background: var(--color-papel);
+  /* Borde de campo a 3:1 o más para cumplir WCAG 1.4.11 */
+  border: 1px solid var(--color-tueste);
+  border-radius: var(--radius);
+}
+.campo textarea { min-height: 120px; resize: vertical; }
+.formulario .boton { width: 100%; margin-top: 8px; }
+.pedir-cita h3 { margin-bottom: 16px; }
+.pedir-cita p + p { margin-top: 12px; }
+
+/* ---------- Pie ---------- */
+.pie {
+  padding-block: 32px;
+  border-top: var(--rule);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- 720px ---------- */
+@media (min-width: 720px) {
+  :root { --space-gutter: 32px; }
+
+  .seccion { padding-block: 96px; }
+  .portada { padding-block: 64px 96px; }
+
+  .menu-btn,
+  .js .menu-btn { display: none; }
+  .site-nav,
+  .js .site-nav { display: block; width: auto; }
+  .js .site-nav.abierta { border-top: 0; }
+
+  .portada .contenedor {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+    align-items: start;
+  }
+  .portada .texto { grid-column: 1 / span 5; }
+  .portada .foto { grid-column: 6 / span 7; }
+  .foto-marco { aspect-ratio: 3 / 2; }
+  .acciones { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .acciones .boton,
+  .banda .boton,
+  .formulario .boton { width: auto; }
+
+  .tostado .contenedor {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 40px;
+  }
+  .tostado .cabecera-seccion { grid-column: 1 / -1; }
+  .tostado .cita { grid-column: 1 / span 4; align-self: start; }
+  .tostado .cuerpo { grid-column: 6 / span 7; }
+
+  .pasos li {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+    align-items: start;
+  }
+  .paso-num { grid-column: 1 / span 3; }
+  .paso-texto { grid-column: 4 / span 9; }
+}
+
+/* ---------- 1024px ---------- */
+@media (min-width: 1024px) {
+  :root { --space-gutter: 48px; --size-texto: 1.125rem; }
+
+  .portada .contenedor { column-gap: 48px; }
+  .portada .foto { grid-column: 6 / span 7; }
+
+  .tostado .contenedor { column-gap: 48px; }
+  .tostado .cita { grid-column: 1 / span 4; }
+  .tostado .cuerpo { grid-column: 7 / span 6; }
+
+  .fila {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 2fr) minmax(0, 1.4fr) auto;
+    align-items: center;
+    column-gap: 24px;
+  }
+  .fila .boton,
+  .fila .boton-secundario { width: auto; margin-top: 0; white-space: nowrap; }
+
+  .pasos li { column-gap: 48px; }
+  .paso-num { grid-column: 1 / span 3; }
+  .paso-texto { grid-column: 6 / span 6; }
+
+  .visita-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 48px;
+    align-items: start;
+  }
+  .visita-info { grid-column: 1 / span 4; }
+  .pedir-cita { grid-column: 6 / span 7; }
+}
+</style>
+</head>
+<body>
+<div style="background:#0b0b0f;color:#edecf4;font:500 12px/1.4 ui-monospace,Consolas,monospace;padding:9px max(16px,env(safe-area-inset-left));text-align:center;letter-spacing:.02em">Negocio ficticio · ejemplo de diseño web hecho por <b style="color:#a07aff">MM.</b> · Nombres, precios y datos de contacto son inventados</div>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="#portada">Tostadero</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu" class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="#portada">Portada</a></li>
+        <li><a href="#tostado">El tostado</a></li>
+        <li><a href="#en-grano">En grano</a></li>
+        <li><a href="#cata">Cata</a></li>
+        <li><a href="#en-casa">En casa</a></li>
+        <li><a href="#cita">Visita y cita</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section id="portada" class="portada">
+    <div class="contenedor">
+      <div class="texto">
+        <p class="etiqueta">Tostado a pequeña escala · Puebla</p>
+        <h1>Café de origen, tostado despacio.</h1>
+        <p class="subtitulo">Lotes pequeños de productores que conocemos por nombre. Tostamos para que notes el origen en la taza, no el tueste.</p>
+        <div class="acciones">
+          <a class="boton" href="#cita">Pedir cita de cata</a>
+          <a class="enlace-secundario" href="#en-grano">Comprar café en grano</a>
+        </div>
+        <p class="nota">Próxima tanda de tueste: jueves</p>
+      </div>
+      <figure class="foto">
+        <div class="foto-marco">
+          <p class="foto-etiqueta">Aquí va la foto del tostador y la mesa de cata</p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="tostado" class="seccion tostado">
+    <div class="contenedor">
+      <header class="cabecera-seccion">
+        <span class="numero" aria-hidden="true">02</span>
+        <h2>Tostamos menos café, y lo miramos más.</h2>
+      </header>
+      <p class="cuerpo">Compramos cada lote a productores de Veracruz, Oaxaca y Chiapas, con la ficha de altitud, variedad y proceso a la vista. Lo tostamos en cargas pequeñas, anotamos la curva y lo probamos a los tres días, cuando ya ha asentado.</p>
+      <figure class="cita">
+        <blockquote>
+          <p>Si el tueste tapa el origen, sobra el tueste.</p>
+        </blockquote>
+        <figcaption>El tostador de la casa</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="en-grano" class="seccion">
+    <div class="contenedor">
+      <h2>Lo que hay en el estante esta semana</h2>
+
+      <ul class="catalogo">
+        <li class="fila">
+          <h3>Etiopía, Guji, lavado</h3>
+          <p class="notas">Jazmín, bergamota, melocotón.</p>
+          <p class="metodo">Ideal para V60</p>
+          <p class="precio">250 g · $240</p>
+          <a class="boton-secundario" href="#cita">Consultar<span class="sr-only">: Etiopía, Guji, lavado</span></a>
+        </li>
+        <li class="fila">
+          <h3>Colombia, Huila, honey</h3>
+          <p class="notas">Panela, ciruela, cacao con leche.</p>
+          <p class="metodo">Prensa francesa o espresso</p>
+          <p class="precio">250 g · $260</p>
+          <a class="boton-secundario" href="#cita">Consultar<span class="sr-only">: Colombia, Huila, honey</span></a>
+        </li>
+        <li class="fila">
+          <h3>Guatemala, Huehuetenango, natural</h3>
+          <p class="notas">Frutos secos, caramelo suave.</p>
+          <p class="metodo">Aeropress o filtro</p>
+          <p class="precio">250 g · $290</p>
+          <a class="boton-secundario" href="#cita">Consultar<span class="sr-only">: Guatemala, Huehuetenango, natural</span></a>
+        </li>
+      </ul>
+
+      <p class="pie-catalogo">Envíos: de 2 a 4 días hábiles, gratis desde $600. Tostamos el mismo día que sale el pedido.</p>
+    </div>
+  </section>
+
+  <section id="cata" class="banda">
+    <div class="contenedor">
+      <p class="etiqueta">Cata</p>
+      <h2>Una hora a la mesa, cuatro tazas y muchas preguntas.</h2>
+      <p class="cuerpo-banda">Probamos dos orígenes lado a lado, cada uno en un método distinto, y hablamos de lo que cambia en la taza. Puedes venir sin saber nada o sabiéndolo todo: de las dos formas aprendes algo.</p>
+      <p class="datos">Grupos de 6 personas · 90 minutos · $350 por persona</p>
+      <a class="boton" href="#cita">Pedir cita de cata</a>
+      <p class="microcopy">Te confirmamos por correo en un día hábil.</p>
+    </div>
+  </section>
+
+  <section id="en-casa" class="seccion">
+    <div class="contenedor">
+      <header class="cabecera-seccion">
+        <span class="numero" aria-hidden="true">05</span>
+        <h2>Tres métodos, tres puntos de partida.</h2>
+      </header>
+
+      <ol class="pasos">
+        <li>
+          <span class="paso-num">1</span>
+          <div class="paso-texto">
+            <h3>V60</h3>
+            <p>15 g de café por 250 g de agua, molienda media-fina, unos 3 minutos. Si sale ácido, muele más fino; si sale amargo, más grueso.</p>
+          </div>
+        </li>
+        <li>
+          <span class="paso-num">2</span>
+          <div class="paso-texto">
+            <h3>Prensa francesa</h3>
+            <p>15 g por 250 g, molienda gruesa, 4 minutos. Remueve al principio, presiona despacio y sirve sin esperar.</p>
+          </div>
+        </li>
+        <li>
+          <span class="paso-num">3</span>
+          <div class="paso-texto">
+            <h3>Aeropress</h3>
+            <p>15 g por 200 g, molienda media-fina, unos 2 minutos. Presiona sin forzar; si cuesta, la molienda está demasiado fina.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="nota-final">Son puntos de partida. Cambia una sola cosa cada vez y anota qué pasa.</p>
+      <p><a href="#en-grano">Ver el café para cada método</a></p>
+    </div>
+  </section>
+
+  <section id="cita" class="seccion visita">
+    <div class="contenedor">
+      <h2>Pásate a probar, o pide hora.</h2>
+
+      <div class="visita-grid">
+        <div class="visita-info">
+          <dl class="datos-tienda">
+            <div>
+              <dt>Dirección</dt>
+              <dd>Calle del Tueste 12, Puebla (dirección de ejemplo)</dd>
+            </div>
+            <div>
+              <dt>Horario</dt>
+              <dd>Martes a sábado, 9:00 a 19:00</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="pedir-cita">
+          <h3>Pedir cita</h3>
+          <p>Por correo: hola@tostadero.example</p>
+          <p>Por teléfono: 222 000 0000 (de ejemplo)</p>
+          <p class="microcopy">Usamos tu correo solo para confirmar la cita.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p>Tostadero · Negocio ficticio · Ejemplo de diseño web de MM.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var boton = document.querySelector('.menu-btn');
+  var menu = document.getElementById('menu');
+  if (!boton || !menu) return;
+  boton.addEventListener('click', function () {
+    var abierto = boton.getAttribute('aria-expanded') === 'true';
+    boton.setAttribute('aria-expanded', String(!abierto));
+    menu.classList.toggle('abierta', !abierto);
+  });
+})();
+</script>
+</body>
+</html>

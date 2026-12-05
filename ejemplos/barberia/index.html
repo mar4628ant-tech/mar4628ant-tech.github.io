@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="es-MX" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Barbería El Tranvía · Ejemplo de diseño</title>
+<meta name="description" content="Barbería ficticia: ejemplo de diseño web hecho por MM. Nombre, precios y direcciones son inventados.">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IM+Fell+English:ital@0;1&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IM+Fell+English:ital@0;1&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* ==========================================================
+   Dirección visual "Grabado y tueste" (ver estilo-feed.md)
+   Oscuro por defecto, como las fotos del feed; claro = crema de bolsa.
+   ========================================================== */
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Paleta de marca */
+  --tueste: #17110D;
+  --superficie: #221A14;
+  --crema: #EFE6D6;
+  --tinta: #1F1915;
+  --ambar-oscuro: #D49A4A;  /* ámbar sobre fondo oscuro */
+  --ambar-crema: #8A5316;   /* ámbar sobre crema */
+  --verde-oscuro: #7E9B72;
+  --verde-crema: #4A6343;
+  --papel: #F8F2E8;         /* crema más clara: solo fondo de marcas PLACEHOLDER sobre crema */
+  --noche: #0F0B08;
+
+  /* Roles: modo oscuro (por defecto) */
+  --c-fondo: var(--tueste);
+  --c-superficie: var(--superficie);
+  --c-texto: var(--crema);
+  --c-suave: #C9BBA6;
+  --c-titular: var(--crema);
+  --c-acento: var(--ambar-oscuro);
+  --c-verde: var(--verde-oscuro);
+  --c-linea: rgba(239, 230, 214, 0.24);
+  --c-boton-fondo: var(--ambar-oscuro);
+  --c-boton-texto: var(--tueste);
+  --c-foco: var(--ambar-oscuro);
+  --c-ph-texto: var(--ambar-oscuro);
+  --c-ph-fondo: #2E2217;
+  --c-pie: var(--noche);
+
+  --borde: 1px solid var(--c-linea);
+  --filete: 1px solid var(--tinta);
+
+  --font-display: "IM Fell English", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-text: "Libre Franklin", "Franklin Gothic Book", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Courier Prime", "Courier New", Courier, monospace;
+
+  --gutter: 16px;
+  --max: 1240px;
+  --sep: clamp(3.5rem, 9vw, 7rem);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --c-fondo: var(--crema);
+    --c-superficie: #E6DAC6;
+    --c-texto: var(--tinta);
+    --c-suave: #4E4339;
+    --c-titular: var(--tinta);
+    --c-acento: var(--ambar-crema);
+    --c-verde: var(--verde-crema);
+    --c-linea: rgba(31, 25, 21, 0.3);
+    --c-boton-fondo: var(--ambar-crema);
+    --c-boton-texto: var(--crema);
+    --c-foco: var(--ambar-crema);
+    --c-ph-texto: var(--ambar-crema);
+    --c-ph-fondo: var(--papel);
+    --c-pie: var(--tinta);
+    --borde: 1px solid var(--c-linea);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --c-fondo: var(--crema);
+  --c-superficie: #E6DAC6;
+  --c-texto: var(--tinta);
+  --c-suave: #4E4339;
+  --c-titular: var(--tinta);
+  --c-acento: var(--ambar-crema);
+  --c-verde: var(--verde-crema);
+  --c-linea: rgba(31, 25, 21, 0.3);
+  --c-boton-fondo: var(--ambar-crema);
+  --c-boton-texto: var(--crema);
+  --c-foco: var(--ambar-crema);
+  --c-ph-texto: var(--ambar-crema);
+  --c-ph-fondo: var(--papel);
+  --c-pie: var(--tinta);
+  --borde: 1px solid var(--c-linea);
+  color-scheme: light;
+}
+
+/* Zonas que siempre van en oscuro (como una foto del feed), en ambos temas */
+.portada__cabeza, .placa, .banda-maiz, .pie {
+  --c-texto: var(--crema);
+  --c-suave: #C9BBA6;
+  --c-titular: var(--crema);
+  --c-acento: var(--ambar-oscuro);
+  --c-verde: var(--verde-oscuro);
+  --c-linea: rgba(239, 230, 214, 0.26);
+  --c-boton-fondo: var(--ambar-oscuro);
+  --c-boton-texto: var(--tueste);
+  --c-foco: var(--crema);
+  --c-ph-texto: var(--ambar-oscuro);
+  --c-ph-fondo: #2E2217;
+  --borde: 1px solid var(--c-linea);
+  color: var(--c-texto);
+  color-scheme: dark;
+}
+/* Etiquetas de bolsa: siempre crema con filete de tinta */
+.ficha, .bolsa {
+  --c-texto: var(--tinta);
+  --c-suave: #4E4339;
+  --c-titular: var(--tinta);
+  --c-acento: var(--ambar-crema);
+  --c-linea: var(--tinta);
+  --c-foco: var(--ambar-crema);
+  --c-ph-texto: var(--ambar-crema);
+  --c-ph-fondo: var(--papel);
+  --borde: var(--filete);
+  background: var(--crema);
+  color: var(--tinta);
+}
+
+@media (min-width: 720px) { :root { --gutter: 28px; } }
+@media (min-width: 1024px) { :root { --gutter: 40px; } }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--c-fondo);
+  color: var(--c-texto);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+@media (min-width: 1024px) { body { font-size: 1.125rem; } }
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.08;
+  color: var(--c-titular);
+  text-wrap: balance;
+}
+h1, h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h3 { font-size: 1.5rem; }
+p { margin: 0; max-width: 62ch; }
+cite { font-style: italic; }
+main:focus { outline: none; }
+
+:focus-visible { outline: 2px solid var(--c-foco); outline-offset: 3px; }
+
+.contenedor { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+
+.etiqueta {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  color: var(--c-acento);
+}
+
+.nota { font-size: 0.9375rem; margin-top: 1rem; color: var(--c-suave); }
+
+/* Marcas de PLACEHOLDER */
+.ph {
+  color: var(--c-ph-texto);
+  background: var(--c-ph-fondo);
+  padding: 0 0.3em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- 00. Franja de aviso (siempre visible, ámbar con tinta) ---------- */
+.aviso {
+  background: var(--ambar-oscuro);
+  color: var(--tinta);
+  padding-block: 0.625rem;
+  text-align: center;
+  font-family: var(--font-text);
+}
+.aviso p { max-width: none; }
+.aviso__titulo { font-size: 0.9375rem; font-weight: 700; line-height: 1.35; }
+.aviso__nota { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.4; margin-top: 0.125rem; }
+@media (min-width: 720px) { .aviso { text-align: left; } }
+
+/* ---------- Skip link: en flujo, empuja la cabecera, no la tapa ---------- */
+.saltar:not(:focus) {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.saltar:focus {
+  display: block;
+  padding: 0.75rem var(--gutter);
+  background: var(--crema);
+  color: var(--tueste);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+.saltar:focus-visible { outline: 2px solid var(--tueste); outline-offset: -6px; }
+
+/* ---------- Cabecera y menú ---------- */
+.cabecera { border-bottom: var(--borde); }
+.cabecera__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  min-height: 4rem;
+}
+.marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  color: var(--c-titular);
+  text-decoration: none;
+}
+.menu-boton {
+  min-height: 44px;
+  padding: 0 1.125rem;
+  font: 700 0.875rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--c-titular);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  cursor: pointer;
+}
+.nav { flex-basis: 100%; }
+.nav ul { list-style: none; margin: 0; padding: 0 0 1rem; }
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--c-titular);
+  text-decoration: none;
+  border-bottom: var(--borde);
+}
+.nav a:hover { color: var(--c-acento); }
+.no-js .menu-boton { display: none; }
+.js .nav:not(.abierto) { display: none; }
+
+@media (min-width: 1024px) {
+  .menu-boton { display: none; }
+  .js .nav:not(.abierto), .nav { display: block; flex-basis: auto; }
+  .nav ul { display: flex; gap: 1.5rem; padding: 0; }
+  .nav a { font-size: 0.8125rem; border-bottom: 0; }
+}
+
+/* ---------- Botones y enlaces: rectos, filete fino ---------- */
+.acciones { display: flex; flex-direction: column; gap: 0.875rem; margin-top: 1.75rem; }
+@media (min-width: 720px) { .acciones { flex-direction: row; flex-wrap: wrap; align-items: center; } }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.625rem 1.5rem;
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  transition: background-color 0.15s ease;
+}
+.boton:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.boton--principal { background: var(--c-boton-fondo); color: var(--c-boton-texto); border-color: var(--c-boton-fondo); }
+.boton--secundario { background: transparent; color: var(--c-titular); }
+.boton--secundario:hover { background: color-mix(in srgb, var(--c-titular) 8%, transparent); }
+
+/* Enlaces pendientes de dato: aspecto de "falta" y sin destino externo */
+.boton[aria-disabled="true"] {
+  color: var(--c-ph-texto);
+  background: var(--c-ph-fondo);
+  border: 1px dashed currentColor;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+.boton .ph { background: none; padding: 0; color: inherit; }
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-text);
+  font-weight: 500;
+  color: var(--c-titular);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--c-acento);
+  text-underline-offset: 5px;
+}
+.enlace:hover { color: var(--c-acento); }
+.enlace[aria-disabled="true"] {
+  color: var(--c-ph-texto);
+  text-decoration-style: dashed;
+  cursor: not-allowed;
+}
+.enlace[aria-disabled="true"] .ph { padding: 0; background: none; }
+
+/* ---------- Placas de foto: a sangre, oscuras, texto crema ---------- */
+.placa {
+  --c-ph-texto: var(--crema);
+  --c-ph-fondo: rgba(15, 11, 8, 0.62);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 1.75rem;
+  background:
+    radial-gradient(120% 80% at 78% 18%, rgba(212, 154, 74, 0.24), transparent 55%),
+    radial-gradient(90% 70% at 12% 100%, rgba(126, 155, 114, 0.1), transparent 60%),
+    linear-gradient(165deg, #2B211A 0%, var(--tueste) 72%);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+/* Encuadre fino, como marco de foto */
+.placa::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(239, 230, 214, 0.2);
+  pointer-events: none;
+}
+.placa p { position: relative; max-width: 34ch; }
+
+/* A sangre: --sangre = espacio entre el contenedor y el borde de la ventana.
+   100cqi es el ancho de la sección (que es contenedor), sin la barra de scroll. */
+.portada, .seccion { container-type: inline-size; overflow-x: clip; }
+.portada__foto, .barra__foto, .placa--banda {
+  --sangre: calc((100cqi - min(100cqi - 2 * var(--gutter), var(--max))) / 2);
+}
+
+/* ---------- 01. Portada: foto grande con el nombre encima ---------- */
+.portada { padding-block: 0 var(--sep); }
+.portada__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.portada__grid > * { min-width: 0; }
+
+.portada__foto, .portada__cabeza { grid-row: 1; grid-column: 1 / -1; }
+.portada__foto {
+  margin-inline: calc(-1 * var(--sangre));
+  padding: 1.5rem calc(var(--sangre) + 1.25rem) 1.75rem;
+  min-height: min(90svh, 46rem);
+  justify-content: flex-end;
+  text-align: right;
+}
+.portada__cabeza {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  padding-block: clamp(2.5rem, 9vw, 5.5rem) 9.5rem;
+  text-shadow: 0 1px 18px rgba(15, 11, 8, 0.55);
+}
+
+.nombre {
+  margin: 0.75rem 0 1.25rem;
+  max-width: none;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  /* 375px: "El Tranvía / Barbería" en líneas sin desbordar */
+  font-size: clamp(3.25rem, 17vw, 5.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  color: var(--c-titular);
+}
+.nombre span { display: block; }
+@media (min-width: 720px) {
+  /* Desde 720px cabe "El Tranvía" / "Barbería" en dos líneas */
+  .nombre { font-size: clamp(3.5rem, 9.5vw, 8.5rem); }
+}
+
+.rotulo {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6em;
+  max-width: 40rem;
+  padding-top: 0.75rem;
+  border-top: var(--borde);
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 1.6vw, 1rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-titular);
+}
+
+.portada__texto { grid-row: 2; padding-top: clamp(2rem, 5vw, 3rem); }
+.portada__sub { margin-top: 1rem; }
+
+@media (min-width: 1024px) {
+  .portada__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .portada__cabeza { padding-bottom: 8rem; }
+  .portada__texto { grid-column: 1 / 8; }
+}
+
+/* ---------- 02. Destacado: banda oscura con etiqueta de bolsa ---------- */
+.banda-maiz {
+  background: var(--superficie);
+  border-block: 1px solid rgba(239, 230, 214, 0.1);
+}
+.destacado { padding-block: var(--sep); }
+.destacado__grid { display: grid; gap: 2.5rem; }
+.destacado__grid > * { min-width: 0; }
+.destacado h2 { margin-top: 0.75rem; }
+.destacado__texto > p:not(.etiqueta) { margin-top: 1rem; }
+.destacado .fuente { font-size: 0.9375rem; font-style: italic; margin-top: 1.25rem; color: var(--c-suave); }
+
+/* Etiqueta de bolsa: crema, filete de tinta doble (borde + contorno interior) */
+.ficha, .bolsa {
+  border: var(--filete);
+  outline: var(--filete);
+  outline-offset: -7px;
+}
+.ficha { padding: 1rem 1.5rem; }
+.ficha dl { margin: 0; }
+.ficha dl > div { display: grid; gap: 0.125rem; padding: 0.75rem 0; border-bottom: var(--filete); }
+.ficha dl > div:last-child { border-bottom: 0; }
+.ficha dt {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--c-acento);
+}
+.ficha dd { margin: 0; font-size: 1rem; line-height: 1.4; }
+.ficha .ficha__cafe { text-align: center; padding-block: 0.5rem 1rem; }
+.ficha .ficha__cafe dd { font-family: var(--font-display); font-size: clamp(2.25rem, 6vw, 3rem); line-height: 1; }
+
+@media (min-width: 480px) {
+  .ficha dl > div:not(.ficha__cafe) { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: 1rem; align-items: baseline; }
+}
+@media (min-width: 720px) {
+  .destacado__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; column-gap: 3rem; }
+}
+@media (min-width: 1024px) {
+  .destacado__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .destacado__texto { grid-column: 1 / 7; }
+  .ficha { grid-column: 8 / 13; }
+}
+
+/* ---------- Secciones ---------- */
+.seccion { padding-block: var(--sep); }
+.seccion + .seccion { border-top: var(--borde); }
+.seccion h2 + p { margin-top: 1rem; }
+
+/* Banda de foto a sangre dentro de una sección */
+.placa--banda {
+  margin: 2.5rem calc(-1 * var(--sangre)) 0;
+  padding: 1.75rem calc(var(--sangre) + 1.25rem);
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 720px) { .placa--banda { aspect-ratio: 21 / 9; } }
+
+/* ---------- 03. En la barra ---------- */
+.barra__grid { display: grid; gap: 2.5rem; }
+.barra__grid > * { min-width: 0; }
+
+.pizarron {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.pizarron li { display: flex; align-items: baseline; gap: 0.5rem; padding-block: 0.625rem; }
+.pizarron__bebida { flex: 0 1 auto; min-width: 0; }
+.pizarron__guia { flex: 1 1 1.5rem; min-width: 1.5rem; border-bottom: 1px dotted var(--c-suave); translate: 0 -0.3em; }
+.pizarron__precio { flex: 0 1 auto; max-width: 45%; min-width: 0; text-align: right; font-family: var(--font-mono); font-weight: 400; }
+
+.barra__foto {
+  margin-inline: calc(-1 * var(--sangre));
+  padding: 1.75rem calc(var(--sangre) + 1.25rem);
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 1024px) {
+  .barra__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: stretch; }
+  .barra__texto { grid-column: 1 / 6; }
+  .barra__foto {
+    grid-column: 7 / 13;
+    aspect-ratio: auto;
+    min-height: 36rem;
+    margin-left: 0;
+    padding-left: 2rem;
+  }
+}
+
+/* ---------- 04. Café en grano ---------- */
+.grano__grid { display: grid; gap: 3rem; margin-top: 2.5rem; }
+.grano__grid > * { min-width: 0; }
+
+.bolsas { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.bolsa {
+  display: grid;
+  gap: 0.375rem 1.5rem;
+  padding: 1.5rem 1.5rem 1.375rem;
+}
+.bolsa h3 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.05; }
+.bolsa__origen { font-size: 1rem; }
+.bolsa__precio { font-family: var(--font-mono); font-size: 0.9375rem; }
+
+@media (min-width: 720px) {
+  .grano__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+/* Entre 720 y 1023px el precio va apilado bajo el nombre; la columna de precio solo desde 1024px */
+@media (min-width: 1024px) {
+  .grano__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 40px; }
+  .bolsa { grid-template-columns: minmax(0, 1fr) minmax(0, 11rem); align-items: baseline; }
+  .bolsa h3, .bolsa__origen { grid-column: 1; }
+  .bolsa__precio { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; }
+}
+
+.pasos { list-style: none; margin: 1.25rem 0 0; padding: 0; counter-reset: paso; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.75rem; padding-block: 0.75rem; align-items: start; border-bottom: var(--borde); }
+.pasos li::before {
+  content: counter(paso);
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  line-height: 0.9;
+  color: var(--c-acento);
+}
+
+/* Brunch, bajo el pizarrón */
+.brunch { margin-top: 2rem; padding-top: 1.25rem; border-top: var(--borde); }
+.brunch p { margin-top: 0.5rem; }
+.menus { list-style: none; margin: 0.25rem 0 0; padding: 0; }
+
+/* ---------- 05. Coffee club ---------- */
+.club__detalle {
+  margin-top: 1.75rem;
+  padding: 1.125rem 1.25rem;
+  border: var(--borde);
+  max-width: 40rem;
+}
+.club__eventos { margin-top: 2rem; padding-top: 1rem; border-top: var(--borde); }
+
+/* ---------- 06. Sucursales (pie) ---------- */
+.pie {
+  background: var(--c-pie);
+  padding-block: var(--sep) calc(2rem + env(safe-area-inset-bottom));
+}
+.pie address { font-style: normal; }
+.sucursales { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 2rem; }
+.sucursales > li { min-width: 0; padding-top: 1rem; border-top: var(--borde); }
+.sucursal__nombre { font-size: clamp(2rem, 4.5vw, 2.75rem); line-height: 1; }
+.sucursal__dir { margin-top: 0.75rem; font-size: 1rem; }
+.sucursal__horario { margin-top: 0.375rem; font-family: var(--font-mono); font-size: 0.9375rem; color: var(--c-suave); }
+.sucursal__enlaces { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin-top: 0.25rem; }
+/* 4 sucursales: 2x2 desde 720px (en 1024px las direcciones se leen mejor así); 4 columnas solo desde 1280px */
+@media (min-width: 720px) {
+  .sucursales { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 2.5rem; }
+}
+@media (min-width: 1280px) {
+  .sucursales { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.pie__datos { list-style: none; margin: 2rem 0 0; padding: 1rem 0 0; border-top: var(--borde); display: grid; gap: 0.375rem; font-size: 1rem; }
+@media (min-width: 720px) {
+  .pie__datos { display: flex; flex-wrap: wrap; gap: 0.25rem 0; }
+  .pie__datos li + li::before { content: "·"; margin-inline: 0.75rem; }
+}
+/* Mariposa de la marca: una sola vez, pequeña, solo decorativa */
+.mariposa { display: block; width: 28px; height: 28px; margin-top: 2.5rem; color: var(--c-acento); }
+.pie__legal { margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.875rem; max-width: none; color: var(--c-suave); }
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .boton { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="aviso" role="note">
+  <div class="contenedor">
+    <p class="aviso__titulo">Negocio ficticio: ejemplo de diseño web hecho por MM.</p>
+    <p class="aviso__nota">Nombre, precios y direcciones son inventados. Los botones no envían nada.</p>
+  </div>
+</div>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="#portada">Barbería El Tranvía</a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="nav" id="menu" aria-label="Secciones">
+      <ul>
+        <li><a href="#portada">Inicio</a></li>
+        <li><a href="#toalla">Toalla caliente</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#membresia">Membresía</a></li>
+        <li><a href="#donde">Dónde estamos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <!-- 01. Portada -->
+  <section class="portada" id="portada" aria-labelledby="titulo-portada">
+    <div class="contenedor portada__grid">
+      <div class="portada__cabeza">
+        <p class="etiqueta">Barbería clásica · Puebla</p>
+        <p class="nombre"><span>El Tranvía</span> <span>Barbería</span></p>
+        <p class="rotulo"><span>Corte, barba y navaja</span> <span aria-hidden="true">·</span> <span>Centro y Angelópolis</span></p>
+      </div>
+      <div class="portada__texto">
+        <h1 id="titulo-portada">Corte clásico y barba con navaja, sin prisas.</h1>
+        <p class="portada__sub">Agenda por WhatsApp o llega, toma un café y espera tu turno.</p>
+        <div class="acciones">
+          <a class="boton boton--principal" href="#servicios">Ver servicios y precios</a>
+          <a class="boton boton--secundario" href="#" aria-disabled="true" title="Ejemplo: este botón no envía nada">Agendar por WhatsApp</a>
+        </div>
+        <p class="nota">Abrimos de martes a domingo desde las 10:00.</p>
+      </div>
+      <div class="placa placa--marco portada__foto">
+        <p>Aquí va la foto del local: sillón de barbero, espejo y luz cálida.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Toalla caliente -->
+  <section class="banda-maiz destacado" id="toalla" aria-labelledby="titulo-toalla">
+    <div class="contenedor destacado__grid">
+      <div class="destacado__texto">
+        <p class="etiqueta">La especialidad de la casa</p>
+        <h2 id="titulo-toalla">Afeitado con toalla caliente.</h2>
+        <p>Vapor para abrir la piel, aceite previo, navaja con hoja nueva y bálsamo frío al final. Son 40 minutos y no se apuran.</p>
+        <div class="acciones">
+          <a class="boton boton--principal" href="#" aria-disabled="true" title="Ejemplo: este botón no envía nada">Apartar un afeitado</a>
+        </div>
+        <p class="fuente">Cada cliente estrena hoja.</p>
+      </div>
+      <div class="ficha">
+        <dl>
+          <div class="ficha__cafe"><dt>Servicio</dt><dd>Afeitado clásico</dd></div>
+          <div><dt>Duración</dt><dd>40 minutos</dd></div>
+          <div><dt>Incluye</dt><dd>Toalla caliente, aceite previo, navaja y bálsamo</dd></div>
+          <div><dt>Precio</dt><dd>$220</dd></div>
+          <div><dt>Para</dt><dd>Bodas, graduaciones o porque sí</dd></div>
+          <div><dt>Días</dt><dd>Martes a domingo, con cita</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Servicios -->
+  <section class="seccion barra" id="servicios" aria-labelledby="titulo-servicios">
+    <div class="contenedor barra__grid">
+      <div class="barra__texto">
+        <h2 id="titulo-servicios">Siéntate en el sillón.</h2>
+        <p>Pide lo que quieres o déjate aconsejar. Te decimos el precio antes de empezar.</p>
+        <ul class="pizarron" aria-label="Servicios y precios">
+          <li><span class="pizarron__bebida">Corte clásico</span><span class="pizarron__guia" aria-hidden="true"></span><span class="pizarron__precio">$180</span></li>
+          <li><span class="pizarron__bebida">Degradado</span><span class="pizarron__guia" aria-hidden="true"></span><span class="pizarron__precio">$200</span></li>
+          <li><span class="pizarron__bebida">Arreglo de barba</span><span class="pizarron__guia" aria-hidden="true"></span><span class="pizarron__precio">$150</span></li>
+          <li><span class="pizarron__bebida">Corte y barba</span><span class="pizarron__guia" aria-hidden="true"></span><span class="pizarron__precio">$300</span></li>
+          <li><span class="pizarron__bebida">Corte infantil</span><span class="pizarron__guia" aria-hidden="true"></span><span class="pizarron__precio">$140</span></li>
+        </ul>
+        <p class="nota">Precios de ejemplo.</p>
+        <div class="brunch">
+          <h3>Paquete para bodas</h3>
+          <p>Corte, afeitado y arreglo para el novio y hasta cuatro acompañantes, en la barbería o donde se arreglen.</p>
+          <p>Cotiza con dos semanas de anticipación.</p>
+        </div>
+        <p><a class="enlace" href="#donde">Ver dónde estamos</a></p>
+      </div>
+      <div class="placa barra__foto">
+        <p>Aquí va la foto de la navaja, la brocha y la toalla sobre la barra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Productos -->
+  <section class="seccion grano" id="productos" aria-labelledby="titulo-productos">
+    <div class="contenedor">
+      <h2 id="titulo-productos">Llévate el acabado a casa.</h2>
+      <p>Las mismas pomadas y aceites que usamos en el sillón. Pregunta cuál va con tu pelo.</p>
+      <div class="placa placa--banda">
+        <p>Aquí va la foto de los frascos en el mostrador, con etiqueta y tamaño a la vista.</p>
+      </div>
+      <div class="grano__grid">
+        <ul class="bolsas" role="list">
+          <li class="bolsa bolsa--1">
+            <h3>Pomada mate</h3>
+            <p class="bolsa__origen">Fijación media, sin brillo. Sale con agua.</p>
+            <p class="bolsa__precio">100 g · $260</p>
+          </li>
+          <li class="bolsa bolsa--2">
+            <h3>Aceite para barba</h3>
+            <p class="bolsa__origen">Suaviza la barba nueva y quita la comezón. Huele a cedro.</p>
+            <p class="bolsa__precio">30 ml · $220</p>
+          </li>
+          <li class="bolsa bolsa--3">
+            <h3>Bálsamo para después</h3>
+            <p class="bolsa__origen">Calma la piel después de la navaja. Sin alcohol.</p>
+            <p class="bolsa__precio">100 ml · $190</p>
+          </li>
+        </ul>
+        <div class="grano__pedir">
+          <h3>Cómo apartar</h3>
+          <ol class="pasos" role="list">
+            <li><p>Escríbenos por WhatsApp qué producto quieres.</p></li>
+            <li><p>Te lo guardamos tres días en la barbería.</p></li>
+            <li><p>Pásate por él o llévatelo después de tu corte.</p></li>
+          </ol>
+          <div class="acciones">
+            <a class="boton boton--principal" href="#" aria-disabled="true" title="Ejemplo: este botón no envía nada">Apartar por WhatsApp</a>
+          </div>
+          <p class="nota">Sin carrito ni registro: tu pedido es un mensaje.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Membresía -->
+  <section class="seccion club" id="membresia" aria-labelledby="titulo-membresia">
+    <div class="contenedor">
+      <h2 id="titulo-membresia">Membresía del mes.</h2>
+      <p>Un corte cada dos semanas y arreglo de barba cuando lo necesites, por una cuota fija al mes.</p>
+      <div class="placa placa--banda">
+        <p>Aquí va la foto de un cliente frecuente en el sillón (con su permiso).</p>
+      </div>
+      <p class="club__detalle">Cuesta $550 al mes, se paga en la barbería y la cancelas cuando quieras.</p>
+      <div class="acciones">
+        <a class="boton boton--principal" href="#" aria-disabled="true" title="Ejemplo: este botón no envía nada">Preguntar por la membresía</a>
+      </div>
+      <p class="club__eventos">También cortamos a domicilio para bodas y eventos: pregunta por fechas.</p>
+    </div>
+  </section>
+</main>
+
+<!-- 06. Dónde estamos -->
+<footer class="pie" id="donde" aria-labelledby="titulo-pie">
+  <div class="contenedor">
+    <h2 class="etiqueta" id="titulo-pie">Dónde estamos</h2>
+    <ul class="sucursales" role="list">
+      <li>
+        <h3 class="sucursal__nombre">Centro</h3>
+        <address class="sucursal__dir">Calle del Tranvía 18, Centro, Puebla. Dirección de ejemplo.</address>
+        <p class="sucursal__horario">Martes a sábado, 10:00 a 20:00 · Domingo, 10:00 a 15:00</p>
+      </li>
+      <li>
+        <h3 class="sucursal__nombre">Angelópolis</h3>
+        <address class="sucursal__dir">Local 4, Plaza Los Rieles, Puebla. Dirección de ejemplo.</address>
+        <p class="sucursal__horario">Martes a domingo, 11:00 a 21:00</p>
+      </li>
+    </ul>
+    <ul class="pie__datos" role="list">
+      <li>Teléfono: 222 000 0000 (de ejemplo)</li>
+      <li>Instagram: @eltranvia.ejemplo</li>
+      <li>Citas por WhatsApp: el mismo número</li>
+    </ul>
+    <div class="acciones">
+      <a class="boton boton--principal" href="#" aria-disabled="true" title="Ejemplo: este botón no envía nada">Agendar por WhatsApp</a>
+      <a class="boton boton--secundario" href="#servicios">Ver precios otra vez</a>
+    </div>
+    <p class="pie__legal">Barbería El Tranvía · Negocio ficticio · Ejemplo de diseño web de MM.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var boton = document.querySelector('.menu-boton');
+  var nav = document.getElementById('menu');
+  function fijar(abierto) {
+    boton.setAttribute('aria-expanded', String(abierto));
+    nav.classList.toggle('abierto', abierto);
+  }
+  boton.addEventListener('click', function () {
+    fijar(boton.getAttribute('aria-expanded') !== 'true');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) fijar(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && boton.getAttribute('aria-expanded') === 'true') {
+      fijar(false);
+      boton.focus();
+    }
+  });
+  // Enlaces con dato pendiente: no saltan al inicio de la página.
+  document.querySelectorAll('a[aria-disabled="true"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); });
+  });
+})();
+</script>
+</body>
+</html>

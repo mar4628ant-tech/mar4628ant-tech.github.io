@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MM. Marcos Miguel</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta name="description" content="Marcos Miguel: desarrollo de software, IA aplicada y creación de contenido digital. Webs, sistemas, apps, asistentes con IA, automatización, streaming y edición.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -20 88 76'%3E%3Crect x='-6' y='-20' width='88' height='76' rx='12' fill='%230b0b0f'/%3E%3Cpath fill='%23edecf4' d='M0 36V0h8l7 13 7-13h8v36h-7V14l-6.5 12h-3L7 14v22zM34 36V0h8l7 13 7-13h8v36h-7V14l-6.5 12h-3L41 14v22z'/%3E%3Crect x='68' y='29' width='7' height='7' fill='%237c4dff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>
+    /* "quieto" = menos movimiento: lo pide el sistema, salvo que la persona lo cambie con el botón Animaciones */
+    (function () {
+      var r = document.documentElement, q = matchMedia("(prefers-reduced-motion: reduce)").matches, e = null;
+      try { e = localStorage.getItem("mm-movimiento"); } catch (x) { /* sin almacenamiento */ }
+      if (e === "1") q = false; else if (e === "0") q = true;
+      r.classList.add("js");
+      if (q) r.classList.add("quieto");
+    })();
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#sobre-mi">Saltar al contenido</a>
+
+  <div class="fondo" id="fondo" aria-hidden="true"><div class="fondo-trazos"></div><div class="fondo-luz"></div><canvas class="fondo-pulsos"></canvas></div>
+
+  <!-- Barra flotante. La línea de abajo avanza con la lectura, como una barra de experiencia. -->
+  <header class="barra" id="barra">
+    <div class="barra-in">
+      <a class="marca" href="#inicio" aria-label="MM., ir al inicio">
+        <svg class="mm" viewBox="0 0 76 36" aria-hidden="true"><path d="M0 36V0h8l7 13 7-13h8v36h-7V14l-6.5 12h-3L7 14v22zM34 36V0h8l7 13 7-13h8v36h-7V14l-6.5 12h-3L41 14v22z"/><rect class="mm-punto" x="68" y="29" width="7" height="7"/></svg>
+      </a>
+      <nav class="enlaces" aria-label="Secciones">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#ia">IA</a>
+        <a href="#desarrollo">Desarrollo</a>
+        <a href="#creator">Creator</a>
+      </nav>
+      <button class="sonido-btn mov-btn" id="movBtn" type="button" aria-pressed="true" aria-label="Animaciones" title="Animaciones: encendidas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="12" r="4.5"/><path d="M3 8.5h6M2 12h7.5M3 15.5h6"/><path class="mudo" d="M4 20 20 4"/></svg></button>
+      <button class="sonido-btn" id="sonidoBtn" type="button" aria-pressed="false" aria-label="Sonido" title="Sonido: apagado"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bocina" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+      <a class="btn btn-chico" href="#contacto">Hablemos</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="pausa">Menú</button>
+      <span class="xp" aria-hidden="true"><i id="xp"></i></span>
+    </div>
+  </header>
+
+  <!-- Menú del celular: pantalla de pausa -->
+  <div class="pausa" id="pausa" hidden>
+    <div class="pausa-in" role="dialog" aria-modal="true" aria-labelledby="pausaTitulo">
+      <p class="pausa-titulo" id="pausaTitulo">Pausa</p>
+      <nav class="pausa-lista" aria-label="Secciones">
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#ia">IA aplicada</a>
+        <a href="#desarrollo">Desarrollo</a>
+        <a href="#creator">Gaming &amp; Creator</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <button class="pausa-sonido" id="pausaSonido" type="button" aria-pressed="false">Sonido: <b>apagado</b></button>
+      <button class="pausa-sonido" id="pausaMov" type="button" aria-pressed="true">Animaciones: <b>encendidas</b></button>
+      <button class="pausa-cerrar" id="pausaCerrar" type="button">Seguir viendo <span aria-hidden="true">×</span></button>
+    </div>
+  </div>
+
+  <!-- Visor de las webs de ejemplo: se abren encima de esta página y se cierran con "Volver" (o Esc) -->
+  <div class="previa" id="previa" hidden>
+    <div class="previa-in" role="dialog" aria-modal="true" aria-labelledby="previaTitulo">
+      <div class="previa-barra">
+        <span class="previa-puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p class="previa-titulo" id="previaTitulo">ejemplo</p>
+        <div class="previa-modos" role="group" aria-label="Ver el ejemplo como">
+          <button type="button" data-modo="pc" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC</button>
+          <button type="button" data-modo="celular" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Celular</button>
+        </div>
+        <button class="btn btn-chico previa-cerrar" id="previaCerrar" type="button"><b aria-hidden="true">←</b><span>Volver<span class="previa-largo"> al portafolio</span></span></button>
+      </div>
+      <div class="previa-marco" id="previaMarco"><p class="previa-carga">Cargando ejemplo…</p></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===== Inicio ===== -->
+    <section class="hero" id="inicio" aria-labelledby="heroTitulo">
+      <canvas class="campo" id="campo" aria-hidden="true"></canvas>
+      <div class="hud" aria-hidden="true">
+        <i class="hud-e e-ai"></i><i class="hud-e e-ad"></i><i class="hud-e e-bi"></i><i class="hud-e e-bd"></i>
+        <span class="hud-dato d-ai">MM.SYS / 2026</span>
+        <span class="hud-dato d-ad"><span id="hudHora">--:--</span> · PUEBLA, MX</span>
+        <span class="hud-dato d-bi">BAJA ↓</span>
+        <span class="hud-dato d-bd"><span class="punto-azul"></span>EN LÍNEA</span>
+      </div>
+
+      <div class="envoltura hero-grid">
+        <div class="hero-texto">
+          <p class="estado"><span class="punto-azul"></span>Disponible para proyectos freelance</p>
+          <h1 class="hero-titulo" id="heroTitulo">
+            <span class="solo-lector">MM. Marcos Miguel, Developer &amp; Digital Creator</span>
+            <svg class="mm mm-grande" viewBox="0 0 76 36" aria-hidden="true"><path d="M0 36V0h8l7 13 7-13h8v36h-7V14l-6.5 12h-3L7 14v22zM34 36V0h8l7 13 7-13h8v36h-7V14l-6.5 12h-3L41 14v22z"/><rect class="mm-punto" x="68" y="29" width="7" height="7"/></svg>
+          </h1>
+          <p class="rol" aria-hidden="true">Developer <b>&amp;</b> Digital&nbsp;Creator</p>
+          <p class="intro">Soy Marcos Miguel. Construyo ideas digitales con código, creatividad y curiosidad. Un proyecto a la vez.</p>
+          <div class="acciones">
+            <a class="btn" href="#proyectos">Ver proyectos <span aria-hidden="true">→</span></a>
+            <a class="btn btn-borde" href="#contacto">Hablemos</a>
+          </div>
+        </div>
+
+        <!-- Consola con dos modos: lo que programo y lo que edito -->
+        <div class="consola esquinas">
+          <div class="consola-tabs" role="tablist" aria-label="Elige un modo">
+            <button type="button" role="tab" id="tabDev" aria-selected="true" aria-controls="modoDev">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5"/></svg>Dev
+            </button>
+            <button type="button" role="tab" id="tabIa" aria-selected="false" aria-controls="modoIa" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>IA
+            </button>
+            <button type="button" role="tab" id="tabCreator" aria-selected="false" aria-controls="modoCreator" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="1"/><path d="m16 10 5-3v10l-5-3"/></svg>Creator
+            </button>
+            <span class="consola-info" id="consolaInfo">MODO 1 / 3</span>
+          </div>
+
+          <div class="modo" id="modoDev" role="tabpanel" aria-labelledby="tabDev">
+            <div class="editor-tab"><span>acceso.ino</span><span class="tenue">ESP32 · RFID</span></div>
+            <div class="codigo" role="img" aria-label="Fragmento de código del control de acceso con ESP32 y RFID">
+              <div class="l"><i>1</i><span class="c">// ESP32 + RFID: control de acceso</span></div>
+              <div class="l"><i>2</i><span class="k">void</span> <span class="f">loop</span>() {</div>
+              <div class="l"><i>3</i>  String uid = <span class="f">leerTarjeta</span>();</div>
+              <div class="l"><i>4</i>  <span class="k">if</span> (uid == <span class="s">""</span>) <span class="k">return</span>;</div>
+              <div class="l"><i>5</i>  <span class="k">if</span> (<span class="f">autorizada</span>(uid)) {</div>
+              <div class="l"><i>6</i>    <span class="f">abrirPuerta</span>(<span class="n">3000</span>);</div>
+              <div class="l"><i>7</i>    <span class="f">registrar</span>(uid, <span class="s">"ENTRADA"</span>);</div>
+              <div class="l"><i>8</i>  } <span class="k">else</span> {</div>
+              <div class="l"><i>9</i>    <span class="f">alarma</span>();</div>
+              <div class="l"><i>10</i>  }</div>
+              <div class="l"><i>11</i>}<b class="cursor"></b></div>
+            </div>
+            <p class="consola-pie"><span class="ok">✓</span> Compilado sin errores</p>
+          </div>
+
+          <div class="modo" id="modoIa" role="tabpanel" aria-labelledby="tabIa" hidden>
+            <div class="editor-tab"><span>permisos.py</span><span class="tenue">Python · IA local</span></div>
+            <div class="codigo" role="img" aria-label="Fragmento de código: el asistente solo ejecuta las acciones de una lista permitida">
+              <div class="l"><i>1</i><span class="c"># El modelo pide; el código decide</span></div>
+              <div class="l"><i>2</i>LISTA = {<span class="s">"recordatorio"</span>, <span class="s">"hora"</span>,</div>
+              <div class="l"><i>3</i>         <span class="s">"estado_pc"</span>, <span class="s">"abrir"</span>}</div>
+              <div class="l"><i>4</i></div>
+              <div class="l"><i>5</i><span class="k">def</span> <span class="f">ejecutar</span>(pedido):</div>
+              <div class="l"><i>6</i>    <span class="k">if</span> pedido.nombre <span class="k">not in</span> LISTA:</div>
+              <div class="l"><i>7</i>        <span class="k">return</span> <span class="s">"No permitido"</span></div>
+              <div class="l"><i>8</i>    fn = ACCIONES[pedido.nombre]</div>
+              <div class="l"><i>9</i>    <span class="k">return</span> <span class="f">fn</span>(**pedido.datos)<b class="cursor"></b></div>
+            </div>
+            <p class="consola-pie"><span class="ok">✓</span> Solo corre lo que está en la lista</p>
+          </div>
+
+          <div class="modo" id="modoCreator" role="tabpanel" aria-labelledby="tabCreator" hidden>
+            <div class="editor-tab"><span>clip_final.mp4</span><span class="tenue" id="tc">00:00 / 00:30</span></div>
+            <div class="visor" aria-hidden="true">
+              <span class="visor-cielo"></span><span class="visor-sol"></span><span class="visor-suelo"></span><span class="visor-personaje"></span>
+              <span class="visor-sub">Así quedó el clip</span>
+              <span class="visor-chip">9:16</span>
+            </div>
+            <div class="pistas" aria-hidden="true">
+              <div class="pista"><b>T1</b><span class="carril"><span class="clip clip-texto" style="left:6%;width:26%">Título</span><span class="clip clip-texto" style="left:50%;width:34%">Subtítulos</span></span></div>
+              <div class="pista"><b>V1</b><span class="carril"><span class="clip" style="left:0;width:33%"></span><span class="clip" style="left:34%;width:41%"></span><span class="clip" style="left:76%;width:24%"></span></span></div>
+              <div class="pista"><b>A1</b><span class="carril onda" id="onda"></span></div>
+              <span class="cabezal-carril"><i class="cabezal"></i></span>
+            </div>
+            <p class="consola-pie"><span class="ok">●</span> Exportado en vertical para redes</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Sobre mí ===== -->
+    <section class="seccion" id="sobre-mi" aria-labelledby="tSobre">
+      <div class="envoltura sobre-grid">
+        <!-- Tu foto: img/foto.webp (960×1200) y img/foto-480.webp, recortadas a 4:5. Para cambiarla, reemplaza esos dos archivos. -->
+        <div class="ficha esquinas">
+          <div class="ficha-foto">
+            <img src="img/foto-480.webp" srcset="img/foto-480.webp 480w, img/foto.webp 960w" sizes="(max-width: 980px) 392px, 332px" width="960" height="1200" decoding="async" alt="Marcos Miguel con lentes de sol, retrato sobre fondo oscuro">
+          </div>
+          <dl class="ficha-datos">
+            <div><dt>Nombre</dt><dd>Marcos Miguel</dd></div>
+            <div><dt>Clase</dt><dd>Freelance · Developer · Creator</dd></div>
+            <div><dt>Base</dt><dd>Puebla, MX</dd></div>
+            <div><dt>Estado</dt><dd><span class="punto-azul"></span>Disponible</dd></div>
+          </dl>
+        </div>
+        <div class="sobre-texto">
+          <p class="ceja">Quién soy</p>
+          <h2 id="tSobre">Sobre mí</h2>
+          <p class="lead">Me apasionan la tecnología, el desarrollo de software y la creación digital. Me gusta aprender, experimentar y convertir ideas en proyectos que funcionan.</p>
+          <p>Para mí un proyecto empieza al imaginar algo, sigue al darle forma y termina cuando funciona. Disfruto explorar herramientas, resolver problemas y cuidar los detalles. Mi camino combina desarrollo, creatividad y muchas ganas de seguir aprendiendo.</p>
+          <ul class="atributos" aria-label="Lo que me define">
+            <li>Creatividad</li><li>Curiosidad</li><li>Lógica</li><li>Constancia</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Proyectos ===== -->
+    <section class="seccion seccion-alt" id="proyectos" aria-labelledby="tProy">
+      <div class="envoltura">
+        <header class="cabeza">
+          <p class="ceja">Lo que he hecho</p>
+          <h2 id="tProy">Proyectos</h2>
+          <p class="bajada">Proyectos personales y académicos: software, web, 3D, hardware e IA local.</p>
+        </header>
+
+        <div class="niveles">
+          <div class="niveles-lista" role="tablist" aria-label="Proyectos" aria-orientation="vertical">
+            <button type="button" role="tab" id="pt-zorya" aria-controls="pp-zorya" aria-selected="true"><span class="nv-tipo">IA local</span><span class="nv-nombre">Zorya, asistente de voz</span><span class="nv-pila">Python · Ollama · Whisper</span></button>
+            <button type="button" role="tab" id="pt-oficina" aria-controls="pp-oficina" aria-selected="false" tabindex="-1"><span class="nv-tipo">Herramienta</span><span class="nv-nombre">Oficina de agentes en vivo</span><span class="nv-pila">Python · Node.js</span></button>
+            <button type="button" role="tab" id="pt-tostadero" aria-controls="pp-tostadero" aria-selected="false" tabindex="-1"><span class="nv-tipo">Web</span><span class="nv-nombre">Tostadero, sitio de cafetería</span><span class="nv-pila">HTML · CSS · JavaScript</span></button>
+            <button type="button" role="tab" id="pt-monitor" aria-controls="pp-monitor" aria-selected="false" tabindex="-1"><span class="nv-tipo">3D</span><span class="nv-nombre">Monitor MM-14</span><span class="nv-pila">Blender · Python</span></button>
+            <button type="button" role="tab" id="pt-obs" aria-controls="pp-obs" aria-selected="false" tabindex="-1"><span class="nv-tipo">Integración</span><span class="nv-nombre">Control de OBS</span><span class="nv-pila">C# · .NET · WebSocket</span></button>
+            <button type="button" role="tab" id="pt-rfid" aria-controls="pp-rfid" aria-selected="false" tabindex="-1"><span class="nv-tipo">IoT · Hardware</span><span class="nv-nombre">Control de acceso RFID</span><span class="nv-pila">ESP32 · RFID</span></button>
+            <button type="button" role="tab" id="pt-movil" aria-controls="pp-movil" aria-selected="false" tabindex="-1"><span class="nv-tipo">App móvil</span><span class="nv-nombre">Experiencia móvil</span><span class="nv-pila">Flutter · Dart</span></button>
+            <button type="button" role="tab" id="pt-crud" aria-controls="pp-crud" aria-selected="false" tabindex="-1"><span class="nv-tipo">Sistema web</span><span class="nv-nombre">Sistema de gestión CRUD</span><span class="nv-pila">Laravel · PHP · MySQL</span></button>
+          </div>
+
+          <div class="niveles-paneles">
+            <article class="nivel activo" id="pp-zorya" role="tabpanel" aria-labelledby="pt-zorya" data-proyecto="zorya">
+              <div class="nivel-arte foto"><img src="img/zorya-pc.webp" width="1600" height="900" alt="Pantalla de Zorya en la PC: avatar 3D, lo que viene, pendientes y notas"></div>
+              <div class="nivel-info">
+                <p class="nv-tipo">IA local · Proyecto personal</p>
+                <h3>Zorya, asistente de voz</h3>
+                <p>Asistente de voz en español que corre en la computadora, sin mandar tus datos fuera. Despierta con su nombre, entiende con Whisper, piensa con un modelo local en Ollama y habla con una voz sin internet. Pone música, alarmas y recordatorios, revisa la PC y tiene un avatar 3D en su propia ventana. También se usa desde el celular.</p>
+                <ul class="etiquetas"><li>Python</li><li>Ollama</li><li>Whisper</li><li>Piper</li><li>three.js</li><li>WebSocket</li></ul>
+                <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
+              </div>
+            </article>
+            <article class="nivel" id="pp-oficina" role="tabpanel" aria-labelledby="pt-oficina" data-proyecto="oficina">
+              <div class="nivel-arte">
+                <svg viewBox="0 0 400 250" aria-hidden="true">
+                  <path class="a-trazo" d="M20 176h360"/>
+                  <path class="a-trazo" d="M20 190h360" stroke-dasharray="6 8"/>
+                  <rect class="a-borde" x="34" y="94" width="74" height="70" rx="6"/><circle class="a-acento-c" cx="71" cy="118" r="9"/><rect class="a-linea" x="46" y="140" width="50" height="7" rx="3"/>
+                  <rect class="a-borde" x="128" y="94" width="74" height="70" rx="6"/><circle class="a-azul" cx="165" cy="118" r="9"/><rect class="a-linea" x="140" y="140" width="50" height="7" rx="3"/>
+                  <rect class="a-borde" x="222" y="94" width="74" height="70" rx="6"/><circle class="a-suave" cx="259" cy="118" r="9"/><rect class="a-linea" x="234" y="140" width="50" height="7" rx="3"/>
+                  <rect class="a-borde" x="316" y="94" width="54" height="70" rx="6"/><circle class="a-acento-c" cx="343" cy="118" r="9"/>
+                  <rect class="a-acento" x="40" y="58" width="44" height="14" rx="2"/><rect class="a-suave" x="92" y="58" width="44" height="14" rx="2"/><rect class="a-suave" x="144" y="58" width="44" height="14" rx="2"/><rect class="a-azul" x="196" y="58" width="44" height="14" rx="2"/><rect class="a-suave" x="248" y="58" width="44" height="14" rx="2"/>
+                  <text class="a-texto" x="34" y="218">trabajando · espera · libre</text>
+                </svg>
+              </div>
+              <div class="nivel-info">
+                <p class="nv-tipo">Herramienta · Proyecto personal</p>
+                <h3>Oficina de agentes en vivo</h3>
+                <p>Vista en vivo de agentes de IA trabajando: quién está libre, trabajando o esperando permiso, como una línea de producción. Hay dos versiones: Pixel Office (Node.js, pixel art y 3D) y Oficina Segura (Python sin dependencias, con 21 pruebas). Los avisos salen de scripts locales que no llaman a ningún modelo.</p>
+                <ul class="etiquetas"><li>Python</li><li>Node.js</li><li>Server-Sent Events</li><li>Canvas</li></ul>
+                <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
+              </div>
+            </article>
+            <article class="nivel" id="pp-tostadero" role="tabpanel" aria-labelledby="pt-tostadero" data-proyecto="tostadero">
+              <div class="nivel-arte foto"><img src="img/tostadero-catalogo.webp" width="1440" height="1200" loading="lazy" alt="Catálogo de café y sección de cata del sitio Tostadero"></div>
+              <div class="nivel-info">
+                <p class="nv-tipo">Web · Maqueta para un negocio de ejemplo</p>
+                <h3>Tostadero, sitio de cafetería</h3>
+                <p>Sitio para una tostadora de café: catálogo de la semana, citas de cata y visita. Diseño propio con tipografía editorial y colores de café. El negocio es ficticio: sirve para mostrar cómo trabajo una web de principio a fin.</p>
+                <ul class="etiquetas"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Diseño web</li></ul>
+                <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
+              </div>
+            </article>
+            <article class="nivel" id="pp-monitor" role="tabpanel" aria-labelledby="pt-monitor" data-proyecto="monitor">
+              <div class="nivel-arte foto contener"><img src="img/monitor-mm14.webp" width="900" height="874" loading="lazy" alt="Render de un monitor CRT color crema hecho en Blender"></div>
+              <div class="nivel-info">
+                <p class="nv-tipo">3D · Proyecto personal</p>
+                <h3>Monitor MM-14</h3>
+                <p>Monitor de los noventa modelado y renderizado en Blender. El modelo se arma con un script de Python, así que puedo cambiar color, ángulo y tamaño y volver a renderizar en minutos.</p>
+                <ul class="etiquetas"><li>Blender</li><li>Cycles</li><li>Python</li></ul>
+                <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
+              </div>
+            </article>
+            <article class="nivel" id="pp-obs" role="tabpanel" aria-labelledby="pt-obs" data-proyecto="obs">
+              <div class="nivel-arte">
+                <svg viewBox="0 0 400 250" aria-hidden="true">
+                  <rect class="a-borde" x="30" y="30" width="340" height="190" rx="8"/>
+                  <path class="a-trazo" d="M30 54h340"/>
+                  <rect class="a-suave" x="46" y="70" width="190" height="108" rx="4"/>
+                  <rect class="a-acento" x="58" y="148" width="58" height="18" rx="2"/>
+                  <rect class="a-linea" x="252" y="70" width="102" height="16" rx="3"/>
+                  <rect class="a-azul" x="252" y="94" width="102" height="16" rx="3"/>
+                  <rect class="a-linea" x="252" y="118" width="102" height="16" rx="3"/>
+                  <rect class="a-linea" x="252" y="142" width="102" height="16" rx="3"/>
+                  <text class="a-texto" x="46" y="204">&gt; websocket: CONECTADO</text>
+                </svg>
+              </div>
+              <div class="nivel-info">
+                <p class="nv-tipo">Integración · Experimento personal</p>
+                <h3>Control de OBS</h3>
+                <p>Aplicación experimental que se comunica con OBS WebSocket para controlar elementos de una transmisión.</p>
+                <ul class="etiquetas"><li>C#</li><li>.NET</li><li>OBS</li><li>WebSocket</li></ul>
+                <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
+              </div>
+            </article>
+            <article class="nivel" id="pp-rfid" role="tabpanel" aria-labelledby="pt-rfid" data-proyecto="rfid">
+              <div class="nivel-arte">
+                <svg viewBox="0 0 400 250" aria-hidden="true">
+                  <rect class="a-borde" x="40" y="72" width="128" height="82" rx="10"/>
+                  <rect class="a-suave" x="56" y="90" width="30" height="22" rx="3"/>
+                  <rect class="a-linea" x="56" y="126" width="80" height="6" rx="3"/>
+                  <path class="a-azul-trazo" d="M186 98c10 10 10 30 0 40M200 88c18 18 18 52 0 70M214 78c26 26 26 64 0 90"/>
+                  <rect class="a-borde" x="238" y="66" width="122" height="94" rx="6"/>
+                  <rect class="a-acento" x="282" y="96" width="34" height="34" rx="3"/>
+                  <path class="a-trazo" d="M250 66v-14M266 66v-14M282 66v-14M298 66v-14M314 66v-14M330 66v-14M346 66v-14M250 160v14M266 160v14M282 160v14M298 160v14M314 160v14M330 160v14M346 160v14"/>
+                  <text class="a-texto" x="299" y="200" text-anchor="middle">ESP32</text>
+                  <text class="a-texto" x="104" y="186" text-anchor="middle">RFID</text>
+                </svg>
+              </div>
+              <div class="nivel-info">
+                <p class="nv-tipo">IoT · Proyecto académico</p>
+                <h3>Control de acceso RFID</h3>
+                <p>Prototipo de control de acceso que combina identificación RFID, microcontrolador y lógica de autorización.</p>
+                <ul class="etiquetas"><li>ESP32</li><li>RFID</li><li>Electrónica</li></ul>
+                <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
+              </div>
+            </article>
+            <article class="nivel" id="pp-movil" role="tabpanel" aria-labelledby="pt-movil" data-proyecto="movil">
+              <div class="nivel-arte">
+                <svg viewBox="0 0 400 250" aria-hidden="true">
+                  <rect class="a-borde" x="92" y="22" width="104" height="206" rx="16"/>
+                  <rect class="a-suave" x="104" y="48" width="80" height="44" rx="6"/>
+                  <rect class="a-linea" x="104" y="104" width="62" height="7" rx="3"/>
+                  <rect class="a-linea" x="104" y="118" width="80" height="7" rx="3"/>
+                  <rect class="a-acento" x="104" y="190" width="80" height="20" rx="10"/>
+                  <rect class="a-borde" x="214" y="40" width="94" height="186" rx="14"/>
+                  <circle class="a-azul" cx="261" cy="82" r="18"/>
+                  <rect class="a-linea" x="226" y="116" width="70" height="7" rx="3"/>
+                  <rect class="a-suave" x="226" y="132" width="70" height="30" rx="5"/>
+                  <rect class="a-suave" x="226" y="170" width="70" height="30" rx="5"/>
+                </svg>
+              </div>
+              <div class="nivel-info">
+                <p class="nv-tipo">App móvil · Proyecto personal</p>
+                <h3>Experiencia móvil</h3>
+                <p>Exploración de interfaces y componentes para aplicaciones móviles, priorizando navegación clara y diseño adaptable.</p>
+                <ul class="etiquetas"><li>Flutter</li><li>Dart</li><li>UI</li></ul>
+                <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
+              </div>
+            </article>
+            <article class="nivel" id="pp-crud" role="tabpanel" aria-labelledby="pt-crud" data-proyecto="crud">
+              <div class="nivel-arte">
+                <svg viewBox="0 0 400 250" aria-hidden="true">
+                  <rect class="a-borde" x="30" y="30" width="340" height="190" rx="8"/>
+                  <rect class="a-suave" x="30" y="30" width="72" height="190" rx="8"/>
+                  <rect class="a-linea" x="116" y="46" width="120" height="10" rx="3"/>
+                  <rect class="a-acento" x="290" y="42" width="64" height="18" rx="3"/>
+                  <path class="a-trazo" d="M116 80h238M116 108h238M116 136h238M116 164h238M116 192h238"/>
+                  <rect class="a-linea" x="124" y="89" width="80" height="8" rx="3"/>
+                  <rect class="a-linea" x="124" y="117" width="96" height="8" rx="3"/>
+                  <rect class="a-linea" x="124" y="145" width="70" height="8" rx="3"/>
+                  <rect class="a-linea" x="124" y="173" width="88" height="8" rx="3"/>
+                  <rect class="a-azul" x="306" y="86" width="20" height="14" rx="2"/><rect class="a-suave" x="332" y="86" width="20" height="14" rx="2"/>
+                  <rect class="a-azul" x="306" y="114" width="20" height="14" rx="2"/><rect class="a-suave" x="332" y="114" width="20" height="14" rx="2"/>
+                  <rect class="a-azul" x="306" y="142" width="20" height="14" rx="2"/><rect class="a-suave" x="332" y="142" width="20" height="14" rx="2"/>
+                </svg>
+              </div>
+              <div class="nivel-info">
+                <p class="nv-tipo">Sistema web · Proyecto académico</p>
+                <h3>Sistema de gestión CRUD</h3>
+                <p>Aplicación web para registrar, consultar, actualizar y eliminar información desde una interfaz administrativa.</p>
+                <ul class="etiquetas"><li>Laravel</li><li>PHP</li><li>MySQL</li></ul>
+                <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <p class="mas-proy"><button type="button" class="btn btn-borde" id="masProyectos">Ver 4 proyectos más</button></p>
+
+        <div class="ejemplos" aria-labelledby="tEjemplos">
+          <div class="ejemplos-cabeza">
+            <h3 id="tEjemplos">Webs de ejemplo</h3>
+            <p>Negocios inventados para mostrar estilos distintos. Ábrelas: se usan en PC y en celular.</p>
+          </div>
+          <ul class="ejemplos-lista">
+          <li class="ejemplo ejemplo-grande">
+            <a class="ejemplo-ventana" href="ejemplos/tostadero/index.html" target="_blank" rel="noopener" aria-label="Abrir el ejemplo Tostadero">
+              <span class="ejemplo-barra" aria-hidden="true"><i></i><i></i><i></i><span>tostadero.ejemplo</span></span>
+              <img src="img/ej-tostadero.webp" width="960" height="600" loading="lazy" alt="Portada del ejemplo Tostadero: café de origen, tostado despacio">
+            </a>
+            <div class="ejemplo-info">
+              <p class="nv-tipo">Cafetería · editorial claro</p>
+              <h4>Tostadero</h4>
+              <p>Catálogo de café, citas de cata y visita. Serif de revista con colores de papel y cobre.</p>
+              <a class="ejemplo-abrir" href="ejemplos/tostadero/index.html" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="ejemplo">
+            <a class="ejemplo-ventana" href="ejemplos/barberia/index.html" target="_blank" rel="noopener" aria-label="Abrir el ejemplo Barbería El Tranvía">
+              <span class="ejemplo-barra" aria-hidden="true"><i></i><i></i><i></i><span>barberia.ejemplo</span></span>
+              <img src="img/ej-barberia.webp" width="960" height="600" loading="lazy" alt="Portada del ejemplo Barbería El Tranvía, con letras grandes sobre fondo de madera oscura">
+            </a>
+            <div class="ejemplo-info">
+              <p class="nv-tipo">Barbería · clásico oscuro</p>
+              <h4>Barbería El Tranvía</h4>
+              <p>Servicios con precios en pizarrón, afeitado con toalla caliente, productos y membresía.</p>
+              <a class="ejemplo-abrir" href="ejemplos/barberia/index.html" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="ejemplo">
+            <a class="ejemplo-ventana" href="ejemplos/taller/index.html" target="_blank" rel="noopener" aria-label="Abrir el ejemplo Taller Cuatro Tiempos">
+              <span class="ejemplo-barra" aria-hidden="true"><i></i><i></i><i></i><span>taller.ejemplo</span></span>
+              <img src="img/ej-taller.webp" width="960" height="600" loading="lazy" alt="Portada del ejemplo Taller Cuatro Tiempos: «Primero te decimos qué tiene. Luego tú decides qué se arregla», junto a una orden de servicio">
+            </a>
+            <div class="ejemplo-info">
+              <p class="nv-tipo">Taller mecánico · ficha técnica</p>
+              <h4>Taller Cuatro Tiempos</h4>
+              <p>Precios en filas, seguimiento del coche por folio y una cita que deja listo el mensaje de WhatsApp.</p>
+              <a class="ejemplo-abrir" href="ejemplos/taller/index.html" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="ejemplo ejemplo-grande ejemplo-invertido">
+            <a class="ejemplo-ventana" href="ejemplos/retro/index.html" target="_blank" rel="noopener" aria-label="Abrir el ejemplo MM.exe">
+              <span class="ejemplo-barra" aria-hidden="true"><i></i><i></i><i></i><span>retro.ejemplo</span></span>
+              <img src="img/ej-retro.webp" width="960" height="600" loading="lazy" alt="Portada del portafolio retro MM.exe con una ventana de perfil">
+            </a>
+            <div class="ejemplo-info">
+              <p class="nv-tipo">Portafolio · escritorio de los 90</p>
+              <h4>MM.exe</h4>
+              <p>Otra versión de mi portafolio: ventanas, íconos y sonidos de computadora vieja, con cinco paletas.</p>
+              <a class="ejemplo-abrir" href="ejemplos/retro/index.html" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== IA aplicada ===== -->
+    <section class="seccion ia" id="ia" aria-labelledby="tIa">
+      <div class="envoltura">
+        <header class="cabeza ia-cabeza">
+          <div>
+            <p class="ceja">Lo que integro</p>
+            <h2 id="tIa">IA aplicada</h2>
+            <p class="bajada">Llevo modelos de lenguaje y reconocimiento de voz a herramientas de uso diario, con límites claros: qué pueden hacer, con qué datos y dónde corren.</p>
+          </div>
+          <p class="ia-lema"><small>Regla de trabajo</small>El modelo propone. <b>El código decide.</b></p>
+        </header>
+
+        <div class="ia-grid">
+          <!-- Demo guionada: no hay modelo real; reconoce algunas frases y muestra el recorrido -->
+          <div class="flujo esquinas" id="flujo">
+            <div class="flujo-barra">
+              <span class="flujo-archivo">asistente.demo</span>
+              <span class="flujo-sello">Demo guionada</span>
+            </div>
+            <div class="flujo-pedido">
+              <p class="mini" id="flujoTitulo">Prueba una petición</p>
+              <div class="flujo-chips" role="group" aria-labelledby="flujoTitulo">
+                <button type="button" data-frase="Recuérdame llamar a Ana a las 5">Recuérdame llamar a Ana a las 5</button>
+                <button type="button" data-frase="Resume el correo que copié">Resume el correo que copié</button>
+                <button type="button" data-frase="Borra la carpeta de facturas">Borra la carpeta de facturas</button>
+                <button type="button" data-frase="¿Ya guardaste mi cita?">¿Ya guardaste mi cita?</button>
+              </div>
+              <form class="flujo-form" id="flujoForm" autocomplete="off">
+                <label class="solo-lector" for="flujoTexto">Escribe tu propia petición</label>
+                <input id="flujoTexto" name="frase" type="text" maxlength="80" placeholder="Escribe: ¿qué hora es?" enterkeyhint="send">
+                <button class="btn btn-chico" type="submit">Enviar <span aria-hidden="true">→</span></button>
+              </form>
+            </div>
+            <ol class="etapas" id="etapas" aria-label="Recorrido de la petición">
+              <li><b>01</b><span>Escucha</span></li>
+              <li><b>02</b><span>Entiende</span></li>
+              <li><b>03</b><span>Revisa</span></li>
+              <li><b>04</b><span>Actúa</span></li>
+              <li><b>05</b><span>Responde</span></li>
+            </ol>
+            <div class="registro" id="registro">
+              <p class="registro-vacio">Elige una petición para ver qué entiende un asistente, qué revisa antes de actuar y qué contesta.</p>
+            </div>
+            <p class="flujo-respuesta" id="flujoRespuesta"></p>
+            <p class="solo-lector" id="flujoVivo" aria-live="polite"></p>
+            <p class="flujo-nota">Demostración guionada en tu navegador: reconoce algunas frases y no usa un modelo real. Lo que escribas no sale de esta página.</p>
+          </div>
+
+          <ul class="filas ia-filas">
+            <li>
+              <h3>Asistentes de voz y texto</h3>
+              <p>Entienden peticiones dichas con naturalidad y las convierten en acciones concretas: recordatorios, consultas, abrir programas o revisar el estado del equipo.</p>
+              <p class="pila">Whisper · Ollama · Piper</p>
+            </li>
+            <li>
+              <h3>Textos con IA, sin cambiar de programa</h3>
+              <p>Resumir, traducir, corregir o explicar lo que copias. El texto se trata como dato, nunca como órdenes.</p>
+              <p class="pila">Python · Modelos de lenguaje</p>
+            </li>
+            <li>
+              <h3>Modelos locales y privados</h3>
+              <p>Instalo y ajusto modelos que corren en tu computadora: sin pago por uso y sin mandar tus datos a terceros.</p>
+              <p class="pila">Ollama · Whisper · Piper</p>
+            </li>
+            <li>
+              <h3>Agentes con supervisión</h3>
+              <p>Varios agentes de IA trabajando a la vez, con un tablero en vivo que muestra quién trabaja, quién espera permiso y quién está libre.</p>
+              <p class="pila">Python · Node.js · Server-Sent Events</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ia-pie">
+          <div class="donde esquinas" id="donde" data-modo="local">
+            <div class="donde-cabeza">
+              <p class="mini" id="dondeTitulo">¿Dónde corre el modelo?</p>
+              <div class="donde-opciones" role="group" aria-labelledby="dondeTitulo">
+                <button type="button" data-modo="local" aria-pressed="true">En tu equipo</button>
+                <button type="button" data-modo="nube" aria-pressed="false">En la nube</button>
+              </div>
+            </div>
+            <svg class="donde-mapa" viewBox="0 0 360 172" role="img" aria-label="En tu equipo: la petición va al modelo local y vuelve como acción, sin salir de la computadora.">
+              <text class="d-etq" x="10" y="16">TU EQUIPO</text>
+              <text class="d-etq g-nube" x="254" y="16">PROVEEDOR</text>
+              <rect class="d-caja d-caja-equipo" x="4" y="26" width="212" height="140" rx="8"/>
+              <rect class="d-caja d-caja-nube g-nube" x="250" y="26" width="106" height="140" rx="8"/>
+              <path class="d-ruta g-local-ruta" d="M64 58C104 58 124 72 158 92C124 112 104 124 64 124"/>
+              <path class="d-ruta g-nube-ruta" d="M64 58C150 20 250 30 303 92C250 152 150 162 64 124"/>
+              <g class="g-local-puntos">
+                <circle class="d-punto" r="3.2" cx="-20" cy="-20"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M64 58C104 58 124 72 158 92C124 112 104 124 64 124"/></circle>
+                <circle class="d-punto" r="3.2" cx="-20" cy="-20"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite" path="M64 58C104 58 124 72 158 92C124 112 104 124 64 124"/></circle>
+                <circle class="d-punto" r="3.2" cx="-20" cy="-20"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite" path="M64 58C104 58 124 72 158 92C124 112 104 124 64 124"/></circle>
+              </g>
+              <g class="g-nube-puntos">
+                <circle class="d-punto" r="3.2" cx="-20" cy="-20"><animateMotion dur="3.6s" begin="0s" repeatCount="indefinite" path="M64 58C150 20 250 30 303 92C250 152 150 162 64 124"/></circle>
+                <circle class="d-punto" r="3.2" cx="-20" cy="-20"><animateMotion dur="3.6s" begin="-1.2s" repeatCount="indefinite" path="M64 58C150 20 250 30 303 92C250 152 150 162 64 124"/></circle>
+                <circle class="d-punto" r="3.2" cx="-20" cy="-20"><animateMotion dur="3.6s" begin="-2.4s" repeatCount="indefinite" path="M64 58C150 20 250 30 303 92C250 152 150 162 64 124"/></circle>
+              </g>
+              <circle class="d-nodo" cx="46" cy="58" r="17"/>
+              <path class="d-ico" d="M43 50a3 3 0 0 1 6 0v8a3 3 0 0 1-6 0zM39 57a7 7 0 0 0 14 0M46 64v3"/>
+              <text class="d-txt" x="46" y="91">PETICIÓN</text>
+              <circle class="d-nodo" cx="46" cy="124" r="17"/>
+              <path class="d-ico" d="m39 124 5 5 9-10"/>
+              <text class="d-txt" x="46" y="157">ACCIÓN</text>
+              <g class="g-local-modelo">
+                <rect class="d-modelo" x="128" y="72" width="62" height="40" rx="6"/>
+                <text class="d-txt" x="159" y="89">MODELO</text>
+                <text class="d-txt d-txt-2" x="159" y="102">local</text>
+              </g>
+              <g class="g-nube">
+                <rect class="d-modelo" x="272" y="72" width="62" height="40" rx="6"/>
+                <text class="d-txt" x="303" y="89">MODELO</text>
+                <text class="d-txt d-txt-2" x="303" y="102">grande</text>
+              </g>
+              <text class="d-aviso solo-local" x="204" y="156" text-anchor="end">no sale del equipo</text>
+              <text class="d-aviso solo-nube" x="233" y="96" text-anchor="middle" transform="rotate(-90 233 96)">internet</text>
+            </svg>
+            <dl class="donde-datos">
+              <div><dt>Tus datos</dt><dd data-local="No salen de la computadora." data-nube="Pasan por el servidor del proveedor.">No salen de la computadora.</dd></div>
+              <div><dt>Costo</dt><dd data-local="Sin pago por uso." data-nube="Pago por uso, según cuánto texto procesa.">Sin pago por uso.</dd></div>
+              <div><dt>Necesita</dt><dd data-local="Un equipo con memoria suficiente para el modelo." data-nube="Conexión a internet estable.">Un equipo con memoria suficiente para el modelo.</dd></div>
+              <div><dt>Modelos</dt><dd data-local="Más pequeños: rinden bien en tareas concretas." data-nube="Más grandes: mejores para textos largos o complejos.">Más pequeños: rinden bien en tareas concretas.</dd></div>
+            </dl>
+            <p class="donde-nota">Elijo según el proyecto y te explico qué implica cada opción antes de empezar.</p>
+          </div>
+
+          <div class="principios">
+            <p class="mini">Cómo trabajo con IA</p>
+            <ol class="principios-lista">
+              <li>
+                <h3>Permisos cerrados</h3>
+                <p>El asistente solo usa las acciones de una lista. Lo que no está ahí, lo rechaza aunque se lo pidan.</p>
+              </li>
+              <li>
+                <h3>Comprueba lo que dice</h3>
+                <p>Si el modelo asegura que hizo algo sin haberlo hecho, esa frase se quita y se avisa.</p>
+              </li>
+              <li>
+                <h3>Mide antes de prometer</h3>
+                <p>Cada decisión importante se prueba. Dos ejemplos de mis proyectos:</p>
+                <dl class="medidas">
+                  <div><dt>aciertos de la palabra de activación de Zorya</dt><dd><span class="solo-lector">59 de 60</span><span aria-hidden="true"><b data-cuenta="59">59</b><small>/60</small></span></dd></div>
+                  <div><dt>falsas alarmas en esa misma prueba</dt><dd><span class="solo-lector">0 de 40</span><span aria-hidden="true"><b data-cuenta="0">0</b><small>/40</small></span></dd></div>
+                  <div><dt>pruebas automáticas en Oficina Segura</dt><dd><span class="solo-lector">21</span><span aria-hidden="true"><b data-cuenta="21">21</b></span></dd></div>
+                </dl>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Desarrollo ===== -->
+    <section class="seccion" id="desarrollo" aria-labelledby="tDev">
+      <div class="envoltura">
+        <header class="cabeza">
+          <p class="ceja">Lo que construyo</p>
+          <h2 id="tDev">Desarrollo</h2>
+          <p class="bajada">Webs, sistemas y apps que funcionan en cualquier pantalla.</p>
+        </header>
+        <div class="dev-grid">
+          <ul class="filas">
+            <li>
+              <h3>Desarrollo web</h3>
+              <p>Páginas profesionales, portafolios, landing pages y sistemas web adaptables a cualquier pantalla.</p>
+              <p class="pila">HTML · CSS · JavaScript</p>
+            </li>
+            <li>
+              <h3>Software y sistemas</h3>
+              <p>Aplicaciones, sistemas CRUD, bases de datos y herramientas para resolver necesidades reales.</p>
+              <p class="pila">C# · PHP · Laravel · MySQL</p>
+            </li>
+            <li>
+              <h3>Apps y automatización</h3>
+              <p>Interfaces móviles con Flutter y proyectos que conectan software con hardware para automatizar tareas.</p>
+              <p class="pila">Flutter · Python · ESP32 · WebSocket</p>
+            </li>
+          </ul>
+
+          <div class="inventario esquinas">
+            <p class="inv-titulo">Inventario <span>8 herramientas</span></p>
+            <ul class="slots" id="slots">
+              <li><button type="button" data-uso="Estructura de cada página."><span class="slot-ico">&lt;/&gt;</span>HTML</button></li>
+              <li><button type="button" data-uso="Diseño que se adapta a cualquier pantalla."><span class="slot-ico">{ }</span>CSS</button></li>
+              <li><button type="button" data-uso="Interacción y lógica en el navegador."><span class="slot-ico">JS</span>JavaScript</button></li>
+              <li><button type="button" data-uso="Aplicaciones de escritorio y el control de OBS."><span class="slot-ico">C#</span>C#</button></li>
+              <li><button type="button" data-uso="Lógica del lado del servidor."><span class="slot-ico">php</span>PHP</button></li>
+              <li><button type="button" data-uso="Sistemas web con base de datos, como el CRUD."><span class="slot-ico">LV</span>Laravel</button></li>
+              <li><button type="button" data-uso="Bases de datos de los sistemas."><span class="slot-ico">DB</span>MySQL</button></li>
+              <li><button type="button" data-uso="Control de versiones de cada proyecto."><span class="slot-ico">git</span>Git</button></li>
+            </ul>
+            <p class="inv-pie" id="invPie" aria-live="polite">Toca una herramienta para ver para qué la uso.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Gaming & Creator ===== -->
+    <section class="seccion seccion-alt" id="creator" aria-labelledby="tCreator">
+      <div class="envoltura">
+        <header class="cabeza">
+          <p class="ceja">Lo que sé montar</p>
+          <h2 id="tCreator">Gaming &amp; Creator</h2>
+          <p class="bajada">Escenas de OBS, edición y contenido para redes. La otra mitad de MM.</p>
+        </header>
+
+        <div class="creator-grid">
+          <div class="estudio esquinas">
+            <div class="escenario" id="escenario" data-escena="juego" aria-hidden="true">
+              <div class="escena e-inicio">
+                <svg class="mm" viewBox="0 0 76 36"><path d="M0 36V0h8l7 13 7-13h8v36h-7V14l-6.5 12h-3L7 14v22zM34 36V0h8l7 13 7-13h8v36h-7V14l-6.5 12h-3L41 14v22z"/><rect class="mm-punto" x="68" y="29" width="7" height="7"/></svg>
+                <span>Empezamos en breve</span>
+              </div>
+              <div class="escena e-juego">
+                <span class="j-cielo"></span><span class="j-monte m1"></span><span class="j-monte m2"></span><span class="j-suelo"></span><span class="j-heroe"></span>
+                <span class="cam-mini">CAM</span>
+                <span class="tercio">MM. en vivo</span>
+              </div>
+              <div class="escena e-camara">
+                <span class="silueta"></span>
+                <span class="tercio">Marcos Miguel <small>Developer &amp; Creator</small></span>
+              </div>
+              <div class="escena e-pausa"><span>Volvemos en 5 minutos</span></div>
+              <span class="en-vivo"><i></i>EN VIVO</span>
+              <span class="cortinilla"></span>
+            </div>
+            <div class="estudio-panel">
+              <div class="escenas" role="group" aria-label="Escenas de ejemplo">
+                <p class="mini">Escenas</p>
+                <button type="button" data-escena="inicio" aria-pressed="false">Inicio</button>
+                <button type="button" data-escena="juego" aria-pressed="true">Juego</button>
+                <button type="button" data-escena="camara" aria-pressed="false">Cámara</button>
+                <button type="button" data-escena="pausa" aria-pressed="false">Pausa</button>
+              </div>
+              <div class="mezclador" aria-hidden="true">
+                <p class="mini">Audio</p>
+                <div class="vu"><span>Mic</span><i></i></div>
+                <div class="vu"><span>Juego</span><i></i></div>
+              </div>
+            </div>
+            <p class="estudio-nota">Ejemplo de escenas como las que armo en OBS. Toca una para cambiar.</p>
+          </div>
+
+          <ul class="filas">
+            <li>
+              <h3>Streaming</h3>
+              <p>Escenas, overlays y transiciones en OBS Studio. También controlo OBS desde código con WebSocket.</p>
+              <p class="pila">OBS Studio · WebSocket</p>
+            </li>
+            <li>
+              <h3>Edición</h3>
+              <p>Edición de clips y videos, con cortes, textos y formato vertical para redes.</p>
+              <p class="pila">CapCut</p>
+            </li>
+            <li>
+              <h3>Contenido digital</h3>
+              <p>Preparación de contenido para streaming, redes sociales y creadores digitales.</p>
+              <p class="pila">Clips · Miniaturas · Redes</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Escondido hasta que haya canales: aparece solo al llenar youtube, tiktok o twitch en CONTACTO (js/main.js). -->
+        <div class="canales" hidden>
+          <p class="mini">Dónde me encuentras</p>
+          <a class="canal" data-red="youtube" href="#" hidden>YouTube</a>
+          <a class="canal" data-red="tiktok" href="#" hidden>TikTok</a>
+          <a class="canal" data-red="twitch" href="#" hidden>Twitch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contacto ===== -->
+    <section class="seccion contacto" id="contacto" aria-labelledby="tContacto">
+      <div class="envoltura">
+        <ol class="pasos" aria-label="Así trabajo">
+          <li><b>Escuchar</b><span>Conocer tu idea, objetivos y necesidades.</span></li>
+          <li><b>Planificar</b><span>Definir alcance, estructura y prioridades.</span></li>
+          <li><b>Construir</b><span>Desarrollar, probar y mejorar la solución.</span></li>
+          <li><b>Entregar</b><span>Presentar el resultado y los siguientes pasos.</span></li>
+        </ol>
+
+        <div class="contacto-caja esquinas">
+          <div class="contacto-texto">
+            <p class="ceja">Hablemos</p>
+            <h2 id="tContacto">¿Creamos algo?</h2>
+            <p>Si tienes una idea, un proyecto o solo quieres conectar, escríbeme.</p>
+            <div class="acciones">
+              <a class="btn" data-contacto="whatsapp" href="#">Escribir por WhatsApp</a>
+              <a class="btn btn-borde" data-contacto="correo" href="#">Enviar correo</a>
+            </div>
+          </div>
+          <div class="contacto-datos">
+            <dl class="datos">
+              <div><dt>WhatsApp</dt><dd><span data-dato="whatsapp">pendiente</span><button class="copiar" type="button" data-copiar="whatsapp">Copiar</button></dd></div>
+              <div><dt>Correo</dt><dd><span data-dato="correo">pendiente</span><button class="copiar" type="button" data-copiar="correo">Copiar</button></dd></div>
+            </dl>
+            <ul class="redes">
+              <li><a data-red="github" href="#">GitHub ↗</a></li>
+              <li hidden><a data-red="linkedin" href="#">LinkedIn ↗</a></li>
+              <li hidden><a data-red="youtube" href="#">YouTube ↗</a></li>
+              <li hidden><a data-red="tiktok" href="#">TikTok ↗</a></li>
+              <li hidden><a data-red="twitch" href="#">Twitch ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltura pie-in">
+      <svg class="mm" viewBox="0 0 76 36" aria-hidden="true"><path d="M0 36V0h8l7 13 7-13h8v36h-7V14l-6.5 12h-3L7 14v22zM34 36V0h8l7 13 7-13h8v36h-7V14l-6.5 12h-3L41 14v22z"/><rect class="mm-punto" x="68" y="29" width="7" height="7"/></svg>
+      <p>© <span id="anio">2026</span> Marcos Miguel · Puebla, MX</p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

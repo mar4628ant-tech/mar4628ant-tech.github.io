@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller Cuatro Tiempos · Ejemplo de diseño</title>
+<meta name="description" content="Taller mecánico ficticio: ejemplo de diseño web hecho por MM. Nombre, precios, dirección y folios son inventados.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121416'/%3E%3Crect x='6' y='18' width='20' height='6' fill='%23F5C842'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Taller Cuatro Tiempos · "Ficha técnica con marcador": tinta sobre gris piedra,
+   marcador amarillo escaso, bordes de 2 px, radio 0, sin sombras. */
+:root {
+  --piedra: #ECECE7; --hoja: #F7F7F3; --tinta: #121416; --grafito: #5A5F66; --linea: #C9C8BF;
+  --marcador: #F5C842; --sobre-marcador: #121416; --papel-fijo: #FBFAF5;
+  --borde: 2px solid var(--tinta); --filete: 1px solid var(--linea);
+  --f-titulo: "Schibsted Grotesk", "Arial Narrow", Arial, sans-serif;
+  --f-texto: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --gutter: 16px; --max: 1200px; --tactil: 44px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --piedra: #141618; --hoja: #1C1F22; --tinta: #E8E7E1; --grafito: #A3A8AE; --linea: #3A3E43; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --piedra: #141618; --hoja: #1C1F22; --tinta: #E8E7E1; --grafito: #A3A8AE; --linea: #3A3E43; color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--piedra); color: var(--tinta); font: 400 1.0625rem/1.6 var(--f-texto); overflow-wrap: break-word; }
+h1, h2, h3 { font-family: var(--f-titulo); font-weight: 800; line-height: 1.02; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+p, dl, dd, ol, ul, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.contenedor { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.contenedor > *, [class*="-grid"] > * { min-width: 0; }
+.saltar { position: absolute; left: 8px; top: -100px; z-index: 10; padding: 10px 14px; background: var(--marcador); color: var(--sobre-marcador); font-family: var(--f-mono); border: 2px solid var(--sobre-marcador); }
+.saltar:focus { top: 8px; }
+
+.etiqueta, .folio, .mini, dt, .orden-cabeza, .etapa-hora, .campo label { font-family: var(--f-mono); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.marcador { color: inherit; background: linear-gradient(transparent 58%, var(--marcador) 58%, var(--marcador) 92%, transparent 92%) no-repeat 0 0 / 100% 100%;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.05em; animation: trazo 0.9s 0.3s cubic-bezier(.6,0,.2,1) both; }
+@keyframes trazo { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .marcador { background-image: linear-gradient(transparent 88%, var(--marcador) 88%); } }
+:root[data-theme="dark"] .marcador { background-image: linear-gradient(transparent 88%, var(--marcador) 88%); }
+
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tactil); padding: 12px 22px; background: var(--tinta); color: var(--piedra);
+  border: var(--borde); font: 700 1.0625rem var(--f-titulo); text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; }
+.boton:hover { background: var(--marcador); color: var(--sobre-marcador); border-color: var(--sobre-marcador); }
+.enlace-flecha { display: inline-flex; align-items: center; gap: 0.4em; min-height: var(--tactil); font-family: var(--f-titulo); font-weight: 700; }
+.enlace-flecha::after { content: "→"; transition: transform .15s; }
+.enlace-flecha:hover::after { transform: translateX(4px); }
+
+/* Cabecera */
+.cabecera { border-bottom: var(--borde); }
+.cabecera-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 10px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tactil); font: 800 1.125rem var(--f-titulo); text-decoration: none; }
+.marca-sello { display: grid; place-items: center; width: 34px; height: 34px; background: var(--tinta); color: var(--marcador); font: 800 0.95rem var(--f-titulo); letter-spacing: -0.04em; }
+.nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.nav a { display: inline-flex; align-items: center; min-height: var(--tactil); font: 400 0.875rem var(--f-mono); text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+
+/* Portada */
+.portada { padding-block: 44px 60px; }
+.portada-grid { display: grid; gap: 40px; }
+.etiqueta { color: var(--grafito); }
+.portada h1 { margin-top: 16px; font-size: clamp(2.3rem, 8vw, 5rem); max-width: 15ch; }
+.entrada { margin-top: 24px; max-width: 36em; font-size: 1.1875rem; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 32px; }
+
+.orden-ficha { background: var(--hoja); border: var(--borde); align-self: end; }
+.orden-cabeza { display: flex; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: var(--borde); }
+.orden-cabeza span:last-child { color: var(--grafito); }
+.orden-ficha dl { padding: 4px 20px 18px; }
+.orden-ficha dl > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding-block: 12px; border-bottom: var(--filete); }
+.orden-ficha dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.orden-ficha dt { color: var(--grafito); padding-top: 0.2em; }
+.orden-ficha dd { font-size: 1rem; line-height: 1.45; }
+.orden-ficha strong { font-family: var(--f-titulo); }
+
+/* Secciones */
+.seccion { padding-block: 60px; border-top: var(--borde); }
+.seccion-cabeza { display: grid; gap: 8px; margin-bottom: 36px; }
+.folio { color: var(--grafito); }
+.seccion-cabeza h2 { font-size: clamp(2rem, 6vw, 3.5rem); }
+.seccion-nota { max-width: 40em; color: var(--grafito); }
+
+/* 01 · Servicios en filas */
+.servicios { border-top: var(--borde); }
+.servicio { display: grid; grid-template-columns: 3rem 1fr; gap: 8px 12px; padding-block: 22px; border-bottom: var(--borde); }
+.servicio-num { grid-row: span 3; font: 800 1.75rem/1 var(--f-titulo); }
+.servicio h3 { font-size: clamp(1.375rem, 3vw, 1.75rem); letter-spacing: -0.015em; }
+.servicio-cuerpo p { margin-top: 8px; max-width: 34em; }
+.servicio-tiempo, .servicio-precio { font-size: 1rem; }
+.mini { display: block; color: var(--grafito); font-size: 0.75rem; }
+.servicio-precio { font: 700 1.25rem var(--f-titulo); }
+.servicio-precio .mini { font-weight: 500; }
+
+/* 02 · Cómo trabajamos */
+.seccion-proceso { background: var(--hoja); }
+.pasos { counter-reset: paso; display: grid; }
+.pasos li { counter-increment: paso; padding-block: 20px; border-top: var(--borde); }
+.pasos li::before { content: counter(paso); display: block; margin-bottom: 12px; font: 800 3.5rem/0.9 var(--f-titulo); }
+.pasos h3 { font-size: 1.375rem; letter-spacing: -0.01em; }
+.pasos p { margin-top: 8px; font-size: 1rem; }
+
+/* 03 · Seguimiento */
+.seguimiento-grid { display: grid; gap: 36px; }
+.buscar { display: grid; gap: 8px; margin-top: 24px; max-width: 26rem; }
+.buscar-fila { display: flex; gap: 8px; }
+.campo label { display: block; margin-bottom: 6px; color: var(--grafito); }
+.entrada-texto { width: 100%; min-width: 0; min-height: var(--tactil); padding: 10px 12px; background: var(--hoja); color: var(--tinta); border: var(--borde); border-radius: 0; font: 500 1rem var(--f-mono); }
+.buscar .boton { flex: none; padding-inline: 18px; }
+.pista { font-size: 0.9375rem; color: var(--grafito); }
+.pista button { padding: 0; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; min-height: 32px; }
+
+.orden { background: var(--hoja); border: var(--borde); }
+.orden .orden-cabeza { align-items: baseline; flex-wrap: wrap; }
+.orden-auto { padding: 16px 20px 4px; }
+.orden-auto h3 { font-size: 1.5rem; letter-spacing: -0.015em; }
+.orden-auto p { margin-top: 4px; font-size: 0.9375rem; color: var(--grafito); }
+.etapas { display: grid; padding: 16px 20px 18px; }
+.etapa { position: relative; display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: start; padding-bottom: 14px; }
+.etapa:last-child { padding-bottom: 0; }
+.etapa::before { content: ""; width: 16px; height: 16px; margin-top: 4px; border: var(--borde); background: var(--hoja); }
+.etapa:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 22px; bottom: 0; width: 2px; background: var(--linea); }
+.etapa.hecha::before { background: var(--tinta); }
+.etapa.hecha:not(:last-child)::after { background: var(--tinta); }
+.etapa.ahora::before { background: var(--marcador); border-color: var(--sobre-marcador); }
+.etapa-nombre { font: 700 1.0625rem/1.4 var(--f-titulo); }
+.etapa:not(.hecha):not(.ahora) .etapa-nombre { color: var(--grafito); font-weight: 500; }
+.etapa-hora { color: var(--grafito); padding-top: 0.25em; white-space: nowrap; }
+.etapa-nota { grid-column: 2 / -1; font-size: 0.9375rem; color: var(--grafito); }
+.trabajos { border-top: var(--borde); }
+.trabajos li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 20px; border-bottom: var(--filete); font-size: 1rem; }
+.trabajos li span:last-child { font-family: var(--f-mono); white-space: nowrap; }
+.trabajos li.espera { color: var(--grafito); }
+.trabajos li.espera em { display: block; font-size: 0.875rem; }
+.trabajos li.total { border-bottom: 0; font: 700 1.125rem var(--f-titulo); }
+.orden-error { padding: 20px; border: var(--borde); border-style: dashed; background: var(--hoja); }
+.demo-nota { margin-top: 12px; font-size: 0.875rem; font-style: italic; color: var(--grafito); }
+
+/* 04 · Preguntas */
+.preguntas { border-top: var(--borde); }
+.preguntas details { border-bottom: var(--filete); }
+.preguntas summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: var(--tactil); padding-block: 16px;
+  font: 700 1.1875rem/1.3 var(--f-titulo); cursor: pointer; list-style: none; }
+.preguntas summary::-webkit-details-marker { display: none; }
+.preguntas summary::after { content: "+"; flex: none; font: 400 1.5rem var(--f-mono); }
+.preguntas details[open] summary::after { content: "−"; }
+.preguntas details p { padding-bottom: 20px; max-width: 38em; }
+
+/* 05 · Cita: banda amarilla, igual en claro y oscuro */
+.cita { background: var(--marcador); color: var(--sobre-marcador); border-top: 2px solid var(--sobre-marcador); padding-block: 60px; }
+.cita .folio { color: inherit; }
+.cita h2 { margin-top: 8px; font-size: clamp(2.25rem, 8vw, 4.5rem); max-width: 11ch; }
+.cita-texto { margin-top: 20px; max-width: 30em; font-size: 1.1875rem; }
+.cita-datos { margin-top: 28px; display: grid; gap: 6px; font-size: 1rem; }
+.cita-datos dt { font-size: 0.75rem; }
+.cita-grid { display: grid; gap: 36px; }
+.cita :focus-visible { outline-color: var(--sobre-marcador); }
+.cita-form { display: grid; gap: 16px; align-self: start; }
+.cita .campo label { color: var(--sobre-marcador); }
+.cita .entrada-texto { background: var(--papel-fijo); color: var(--sobre-marcador); border-color: var(--sobre-marcador); color-scheme: light; }
+.cita textarea.entrada-texto { min-height: 104px; resize: vertical; font: 400 1rem/1.5 var(--f-texto); }
+.dos { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.boton-tinta { background: var(--sobre-marcador); color: #F5F4EE; border-color: var(--sobre-marcador); justify-self: start; }
+.boton-tinta:hover { background: transparent; color: var(--sobre-marcador); }
+.mensaje { border: 2px solid var(--sobre-marcador); background: var(--papel-fijo); }
+.mensaje[hidden] { display: none; }
+.mensaje p:first-child { padding: 10px 14px; border-bottom: 2px solid var(--sobre-marcador); font: 500 0.8125rem var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+.mensaje pre { margin: 0; padding: 14px; white-space: pre-wrap; font: 400 0.9375rem/1.55 var(--f-mono); }
+.mensaje p:last-child { padding: 0 14px 12px; font-size: 0.875rem; font-style: italic; }
+
+.pie { padding-block: 24px; border-top: var(--borde); font-size: 0.9375rem; }
+.pie-fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.pie .mono { font-family: var(--f-mono); font-size: 0.8125rem; color: var(--grafito); }
+
+@media (min-width: 720px) {
+  :root { --gutter: 32px; }
+  .portada { padding-block: 72px 88px; }
+  .seccion, .cita { padding-block: 88px; }
+  .servicio { grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 12rem); align-items: start; }
+  .servicio-num { grid-row: span 2; }
+  .servicio-cuerpo { grid-column: 2; grid-row: span 2; }
+  .servicio-tiempo { grid-column: 3; grid-row: 1; }
+  .servicio-precio { grid-column: 3; grid-row: 2; }
+  .pasos { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+}
+@media (min-width: 1024px) {
+  :root { --gutter: 48px; }
+  .portada-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 64px; }
+  .seccion-cabeza { grid-template-columns: 4rem minmax(0, 1fr); align-items: baseline; column-gap: 16px; }
+  .seccion-cabeza .folio { grid-row: span 2; }
+  .servicio { grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 11rem) minmax(0, 11rem); column-gap: 32px; }
+  .servicio-num { grid-row: auto; font-size: 2.25rem; }
+  .servicio-cuerpo { grid-row: auto; }
+  .servicio-tiempo { grid-column: 3; grid-row: auto; }
+  .servicio-precio { grid-column: 4; grid-row: auto; text-align: right; }
+  .proceso-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 64px; }
+  .proceso-grid .seccion-cabeza { grid-template-columns: 1fr; align-self: start; position: sticky; top: 24px; }
+  .proceso-grid .seccion-cabeza .folio { grid-row: auto; }
+  .seguimiento-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 64px; align-items: start; }
+  .seguimiento-grid .seccion-cabeza { grid-template-columns: 1fr; margin-bottom: 0; }
+  .seguimiento-grid .seccion-cabeza .folio { grid-row: auto; }
+  .preguntas-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; }
+  .preguntas-grid .seccion-cabeza { grid-template-columns: 1fr; align-self: start; }
+  .preguntas-grid .seccion-cabeza .folio { grid-row: auto; }
+  .cita-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 64px; }
+}
+@media (max-width: 380px) {
+  .orden-ficha dl > div { grid-template-columns: 1fr; gap: 2px; }
+  .dos { grid-template-columns: minmax(0, 1fr); }
+  .buscar-fila { flex-wrap: wrap; }
+  .buscar .boton { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marcador { animation: none; }
+  .enlace-flecha::after { transition: none; }
+}
+</style>
+</head>
+<body>
+<div style="background:#0b0b0f;color:#edecf4;font:500 12px/1.4 ui-monospace,Consolas,monospace;padding:9px max(16px,env(safe-area-inset-left));text-align:center;letter-spacing:.02em">Negocio ficticio · ejemplo de diseño web hecho por <b style="color:#a07aff">MM.</b> · Nombres, precios y datos de contacto son inventados</div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera-fila">
+    <a class="marca" href="#contenido"><span class="marca-sello" aria-hidden="true">4T</span>Cuatro Tiempos</a>
+    <nav aria-label="Secciones">
+      <ul class="nav">
+        <li><a href="#servicios">Precios</a></li>
+        <li><a href="#proceso">Cómo trabajamos</a></li>
+        <li><a href="#seguimiento">Tu coche</a></li>
+        <li><a href="#cita">Cita</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="portada" aria-labelledby="titulo-portada">
+    <div class="contenedor portada-grid">
+      <div>
+        <p class="etiqueta">Taller mecánico · Mecánica general y diagnóstico · Puebla</p>
+        <h1 id="titulo-portada">Primero te decimos qué tiene. <mark class="marcador">Luego tú decides</mark> qué se arregla.</h1>
+        <p class="entrada">Revisamos tu coche, te mandamos fotos y la cotización por WhatsApp, y no tocamos nada sin tu visto bueno. Las piezas que cambiamos te las regresamos en una bolsa, para que las veas.</p>
+        <div class="acciones">
+          <a class="boton" href="#cita">Agendar revisión</a>
+          <a class="enlace-flecha" href="#servicios">Ver precios</a>
+        </div>
+      </div>
+
+      <aside class="orden-ficha" aria-label="Datos del taller">
+        <p class="orden-cabeza"><span>Orden de servicio</span><span>Taller 4T</span></p>
+        <dl>
+          <div><dt>Horario</dt><dd>Lunes a viernes, 8:30 a 18:30<br>Sábado, 9:00 a 14:00</dd></div>
+          <div><dt>Revisión</dt><dd><strong>$350.</strong> Si haces la reparación con nosotros, se descuenta.</dd></div>
+          <div><dt>Garantía</dt><dd>3 meses o 5,000 km en mano de obra.</dd></div>
+          <div><dt>Dónde</dt><dd>Av. de los Volcanes 418, Puebla (dirección de ejemplo).</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section id="servicios" class="seccion" aria-labelledby="titulo-servicios">
+    <div class="contenedor">
+      <header class="seccion-cabeza">
+        <p class="folio">01</p>
+        <h2 id="titulo-servicios">Lo que más nos piden</h2>
+        <p class="seccion-nota">Mano de obra en pesos, con IVA. Las piezas se cotizan aparte y tú eliges: original o equivalente.</p>
+      </header>
+
+      <ol class="servicios">
+        <li class="servicio">
+          <span class="servicio-num" aria-hidden="true">01</span>
+          <div class="servicio-cuerpo">
+            <h3>Afinación</h3>
+            <p>Bujías, filtros de aire, aceite y gasolina, y limpieza del cuerpo de aceleración. Te decimos si las bobinas o los cables ya piden cambio.</p>
+          </div>
+          <p class="servicio-tiempo"><span class="mini">Tarda</span> unas 3 horas</p>
+          <p class="servicio-precio"><span class="mini">Desde, 4 cilindros</span> $1,450</p>
+        </li>
+        <li class="servicio">
+          <span class="servicio-num" aria-hidden="true">02</span>
+          <div class="servicio-cuerpo">
+            <h3>Frenos</h3>
+            <p>Balatas, rectificado de discos y cambio de líquido. Si rechinan o el pedal se siente esponjoso, no esperes a la próxima afinación.</p>
+          </div>
+          <p class="servicio-tiempo"><span class="mini">Tarda</span> unas 2 horas</p>
+          <p class="servicio-precio"><span class="mini">Desde, por eje</span> $890</p>
+        </li>
+        <li class="servicio">
+          <span class="servicio-num" aria-hidden="true">03</span>
+          <div class="servicio-cuerpo">
+            <h3>Check engine encendido</h3>
+            <p>Leemos el código con escáner y te explicamos qué significa antes de cobrarte una pieza. Muchas veces es un sensor, no el motor.</p>
+          </div>
+          <p class="servicio-tiempo"><span class="mini">Tarda</span> 45 minutos</p>
+          <p class="servicio-precio"><span class="mini">Precio</span> $350</p>
+        </li>
+        <li class="servicio">
+          <span class="servicio-num" aria-hidden="true">04</span>
+          <div class="servicio-cuerpo">
+            <h3>Suspensión y dirección</h3>
+            <p>Amortiguadores, horquillas, rótulas y alineación. Para el golpeteo en los topes y el volante que se va de lado.</p>
+          </div>
+          <p class="servicio-tiempo"><span class="mini">Tarda</span> medio día</p>
+          <p class="servicio-precio"><span class="mini">Precio</span> Según la revisión</p>
+        </li>
+        <li class="servicio">
+          <span class="servicio-num" aria-hidden="true">05</span>
+          <div class="servicio-cuerpo">
+            <h3>Clutch</h3>
+            <p>Kit completo y, si hace falta, rectificado del volante. Te avisamos antes si el volante ya no se puede rectificar.</p>
+          </div>
+          <p class="servicio-tiempo"><span class="mini">Tarda</span> 1 día</p>
+          <p class="servicio-precio"><span class="mini">Desde</span> $3,200</p>
+        </li>
+        <li class="servicio">
+          <span class="servicio-num" aria-hidden="true">06</span>
+          <div class="servicio-cuerpo">
+            <h3>Aire acondicionado</h3>
+            <p>Buscamos la fuga antes de cargar gas. Cargarlo sin arreglar la fuga es pagar dos veces.</p>
+          </div>
+          <p class="servicio-tiempo"><span class="mini">Tarda</span> unas 2 horas</p>
+          <p class="servicio-precio"><span class="mini">Desde</span> $750</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="proceso" class="seccion seccion-proceso" aria-labelledby="titulo-proceso">
+    <div class="contenedor proceso-grid">
+      <header class="seccion-cabeza">
+        <p class="folio">02</p>
+        <h2 id="titulo-proceso">Cómo trabajamos</h2>
+        <p class="seccion-nota">Sabes qué se hace, cuánto cuesta y cuándo queda, antes de que empecemos.</p>
+      </header>
+      <ol class="pasos">
+        <li>
+          <h3>Recibimos tu coche</h3>
+          <p>Contigo enfrente anotamos kilometraje, gasolina y golpes, con fotos. Te llevas un folio.</p>
+        </li>
+        <li>
+          <h3>Lo revisamos</h3>
+          <p>En 45 minutos a 2 horas sabemos qué tiene. Te mandamos fotos de lo que encontramos y la cotización por WhatsApp.</p>
+        </li>
+        <li>
+          <h3>Tú autorizas</h3>
+          <p>Separamos lo urgente de lo que puede esperar. Hacemos solo lo que aceptes; si aparece algo más, te volvemos a preguntar.</p>
+        </li>
+        <li>
+          <h3>Te lo entregamos</h3>
+          <p>Te explicamos qué se hizo, te damos las piezas viejas y la garantía por escrito.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="seguimiento" class="seccion" aria-labelledby="titulo-seguimiento">
+    <div class="contenedor seguimiento-grid">
+      <div>
+        <header class="seccion-cabeza">
+          <p class="folio">03</p>
+          <h2 id="titulo-seguimiento">¿Cómo va mi coche?</h2>
+          <p class="seccion-nota">Con el folio de tu orden ves en qué paso va y qué autorizaste, sin tener que llamar.</p>
+        </header>
+        <form class="buscar campo" id="buscar" novalidate>
+          <label for="folio">Folio de tu orden</label>
+          <div class="buscar-fila">
+            <input class="entrada-texto" id="folio" name="folio" value="CT-0412" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="pista">
+            <button class="boton" type="submit">Consultar</button>
+          </div>
+          <p class="pista" id="pista">Folios de prueba: <button type="button" data-folio="CT-0412">CT-0412</button> y <button type="button" data-folio="CT-0398">CT-0398</button>.</p>
+        </form>
+      </div>
+      <div>
+        <div id="resultado" aria-live="polite"></div>
+        <p class="demo-nota">Demostración con folios de ejemplo. En un taller real se conecta con su sistema de órdenes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="titulo-preguntas">
+    <div class="contenedor preguntas-grid">
+      <header class="seccion-cabeza">
+        <p class="folio">04</p>
+        <h2 id="titulo-preguntas">Lo que nos preguntan</h2>
+      </header>
+      <div class="preguntas">
+        <details>
+          <summary>¿Y si no autorizo la reparación?</summary>
+          <p>Pagas solo la revisión, $350, y te llevas tu coche con el diagnóstico por escrito. Puedes repararlo donde quieras.</p>
+        </details>
+        <details>
+          <summary>¿Puedo llevar mis propias piezas?</summary>
+          <p>Sí. En ese caso la garantía cubre la mano de obra, pero no la pieza.</p>
+        </details>
+        <details>
+          <summary>¿Me lo entregan el mismo día?</summary>
+          <p>Una afinación o un cambio de balatas, sí, si llegas antes de las 10:00. Lo demás depende de las piezas; te damos la fecha al autorizar.</p>
+        </details>
+        <details>
+          <summary>¿Dan factura?</summary>
+          <p>Sí, emitimos CFDI. Pídela al autorizar para que salga con los datos correctos.</p>
+        </details>
+        <details>
+          <summary>¿Atienden coches de aseguradora?</summary>
+          <p>Por ahora no. Trabajamos directo con el dueño del coche.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="cita" class="cita" aria-labelledby="titulo-cita">
+    <div class="contenedor cita-grid">
+      <div>
+        <p class="folio">05</p>
+        <h2 id="titulo-cita">Agenda tu revisión.</h2>
+        <p class="cita-texto">Cuéntanos qué notas, aunque sea un ruido raro. Te confirmamos el día por WhatsApp.</p>
+        <dl class="cita-datos">
+          <dt>WhatsApp</dt><dd>222 000 0000 (de ejemplo)</dd>
+        </dl>
+      </div>
+      <form class="cita-form" id="citaForm" novalidate>
+        <div class="campo">
+          <label for="coche">Tu coche</label>
+          <input class="entrada-texto" id="coche" name="coche" placeholder="Nissan Versa 2019" autocomplete="off" required>
+        </div>
+        <div class="campo">
+          <label for="falla">Qué notas</label>
+          <textarea class="entrada-texto" id="falla" name="falla" placeholder="Rechinan los frenos al bajar por la 11 Sur" required></textarea>
+        </div>
+        <div class="dos">
+          <div class="campo">
+            <label for="dia">Día</label>
+            <select class="entrada-texto" id="dia" name="dia">
+              <option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="turno">Turno</label>
+            <select class="entrada-texto" id="turno" name="turno">
+              <option>Mañana</option><option>Tarde</option>
+            </select>
+          </div>
+        </div>
+        <p class="aviso-form" id="avisoForm" aria-live="polite"></p>
+        <button class="boton boton-tinta" type="submit">Preparar mensaje</button>
+        <div class="mensaje" id="mensaje" hidden>
+          <p>Así le llegaría al taller por WhatsApp</p>
+          <pre id="mensajeTexto"></pre>
+          <p>Es un ejemplo: este taller no existe y el mensaje no se envía.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie-fila">
+    <p>Taller Cuatro Tiempos · Negocio ficticio · Ejemplo de diseño web de MM.</p>
+    <p class="mono">Esta página no usa cookies</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Órdenes de ejemplo. En un taller real vendrían de su sistema.
+  const ORDENES = {
+    "CT-0412": {
+      auto: "Nissan Versa 2019", placas: "Placas terminación 4K", recibido: "Recibido hoy a las 9:10",
+      etapas: [
+        ["Recibido", "9:10", "hecha"],
+        ["Revisión", "10:05", "hecha", "Balatas delanteras al 10 % y disco izquierdo rayado."],
+        ["Autorizado por ti", "11:32", "hecha"],
+        ["En reparación", "ahora", "ahora", "Rectificando discos. Calculamos tenerlo a las 15:00."],
+        ["Listo para recoger", "", ""]
+      ],
+      trabajos: [["Balatas delanteras y mano de obra", "$1,640"], ["Rectificado de discos delanteros", "$520"], ["Revisión", "$0", "Se descontó"]],
+      espera: [["Amortiguadores traseros", "Pueden esperar unos 3 meses"]],
+      total: "$2,160"
+    },
+    "CT-0398": {
+      auto: "Chevrolet Aveo 2016", placas: "Placas terminación 9P", recibido: "Recibido ayer a las 8:45",
+      etapas: [
+        ["Recibido", "Ayer 8:45", "hecha"],
+        ["Revisión", "Ayer 9:40", "hecha", "Bujías desgastadas y filtro de aire sucio."],
+        ["Autorizado por ti", "Ayer 10:15", "hecha"],
+        ["En reparación", "Ayer 12:00", "hecha"],
+        ["Listo para recoger", "Hoy 9:00", "ahora", "Puedes pasar hoy hasta las 18:30. Te esperan tus piezas viejas."]
+      ],
+      trabajos: [["Afinación, 4 cilindros", "$1,450"], ["Bujías de iridio (4)", "$980"], ["Revisión", "$0", "Se descontó"]],
+      espera: [],
+      total: "$2,430"
+    }
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  function mostrar(folio) {
+    const f = folio.trim().toUpperCase().replace(/\s+/g, "");
+    const o = ORDENES[f] || ORDENES[f.startsWith("CT-") ? f : "CT-" + f.replace(/^CT/, "")];
+    const caja = $("resultado");
+    if (!f) { caja.innerHTML = '<p class="orden-error">Escribe el folio que viene en tu orden, por ejemplo CT-0412.</p>'; return; }
+    if (!o) { caja.innerHTML = '<p class="orden-error">No encontramos el folio <strong>' + esc(f) + '</strong>. Revisa que esté completo; en esta demostración existen CT-0412 y CT-0398.</p>'; return; }
+    const clave = ORDENES[f] ? f : "CT-" + f.replace(/^CT-?/, "");
+    let h = '<article class="orden" aria-label="Orden ' + clave + '">';
+    h += '<p class="orden-cabeza"><span>Folio ' + clave + '</span><span>' + esc(o.recibido) + '</span></p>';
+    h += '<div class="orden-auto"><h3>' + esc(o.auto) + '</h3><p>' + esc(o.placas) + '</p></div><ol class="etapas">';
+    for (const [nombre, hora, estado, nota] of o.etapas) {
+      const leer = estado === "hecha" ? "hecho" : estado === "ahora" ? "en este paso" : "pendiente";
+      h += '<li class="etapa ' + estado + '"><span class="etapa-nombre">' + esc(nombre) + '<span class="solo-lector">, ' + leer + '</span></span>' +
+           '<span class="etapa-hora">' + esc(hora) + '</span>' + (nota ? '<span class="etapa-nota">' + esc(nota) + '</span>' : '') + '</li>';
+    }
+    h += '</ol><ul class="trabajos" aria-label="Trabajos autorizados">';
+    for (const [que, cuanto, nota] of o.trabajos) h += '<li><span>' + esc(que) + (nota ? ' <span class="mini">' + esc(nota) + '</span>' : '') + '</span><span>' + esc(cuanto) + '</span></li>';
+    for (const [que, nota] of o.espera) h += '<li class="espera"><span>' + esc(que) + '<em>' + esc(nota) + '</em></span><span>Sin autorizar</span></li>';
+    h += '<li class="total"><span>Total autorizado</span><span>' + esc(o.total) + '</span></li></ul></article>';
+    caja.innerHTML = h;
+  }
+
+  $("buscar").addEventListener("submit", (e) => { e.preventDefault(); mostrar($("folio").value); });
+  document.querySelectorAll("[data-folio]").forEach((b) => b.addEventListener("click", () => { $("folio").value = b.dataset.folio; mostrar(b.dataset.folio); }));
+  mostrar($("folio").value);
+
+  $("citaForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const coche = $("coche").value.trim(), falla = $("falla").value.trim(), aviso = $("avisoForm");
+    if (!coche || !falla) {
+      aviso.textContent = !coche ? "Falta tu coche: marca, modelo y año." : "Falta contarnos qué notas.";
+      (!coche ? $("coche") : $("falla")).focus();
+      return;
+    }
+    aviso.textContent = "";
+    $("mensajeTexto").textContent = "Hola, quiero agendar una revisión.\nCoche: " + coche + "\nQué noto: " + falla +
+      "\nPrefiero: " + $("dia").value.toLowerCase() + " por la " + $("turno").value.toLowerCase() + ".";
+    $("mensaje").hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

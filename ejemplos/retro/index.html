@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MM.exe</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="theme-color" content="#17151d">
+  <meta name="description" content="Marcos Miguel: portafolio freelance. Desarrollo web, software, automatización y contenido digital.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&family=VT323&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");try{var p=new URLSearchParams(location.search).get("paleta")||localStorage.getItem("mmexe-paleta");if(/^[abcd]$/.test(p))document.documentElement.setAttribute("data-paleta",p)}catch(e){}</script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div><div class="screen-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Principal">
+      <a class="logo" href="#inicio"><span class="logo-icon" aria-hidden="true">M</span><span>MM<span class="pixel-dot">.</span><small>SITIO PERSONAL</small></span></a>
+      <div class="nav-tools">
+        <!-- Sonido: apagado al entrar; se recuerda en este navegador -->
+        <button class="sonido-toggle" id="sonidoToggle" type="button" data-sonido-toggle aria-pressed="false" aria-label="Sonido" title="Sonido: apagado">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="onda" d="M16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10"/><path class="tache" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          <span class="sonido-texto">SONIDO</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+          <svg class="ico-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="ico-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="#sobre-mi">SOBRE MÍ</a><a href="#servicios">SERVICIOS</a><a href="#proyectos">PROYECTOS</a><a href="#habilidades">HERRAMIENTAS</a><a class="nav-contact" href="#contacto">CONTACTO <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="inicio">
+      <div class="hero-main">
+        <div class="system-line"><span class="online-dot" aria-hidden="true"></span>EN LÍNEA <span class="sys-sep" aria-hidden="true">/</span> PUEBLA, MX <span class="sys-sep" aria-hidden="true">/</span> 2026</div>
+        <p class="tiny-label">BIENVENIDO A MI MUNDO DIGITAL</p>
+        <h1>HOLA, SOY<br><span class="name-highlight">MARCOS</span><span class="blink" aria-hidden="true">_</span></h1>
+        <div class="hero-subtitle">DESARROLLADOR <span aria-hidden="true">×</span> CREADOR DIGITAL</div>
+        <p class="hero-description">Construyo ideas digitales con código, creatividad y curiosidad. Un proyecto a la vez.</p>
+        <div class="hero-buttons"><a class="btn btn-primary" href="#proyectos">[ VER PROYECTOS ]</a><a class="btn btn-secondary" href="#contacto">[ CONTACTAR ]</a></div>
+        <div class="hero-foot"><span>BAJA PARA VER MÁS</span><span class="arrow-down" aria-hidden="true">↓</span><span>VIBRA DE LOS 2000</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="desktop-window">
+          <div class="window-title"><span aria-hidden="true">● ● ●</span><b>MM.exe — PERFIL</b><span aria-hidden="true">_ □ ×</span></div>
+          <div class="desktop-content">
+            <!-- Para poner tu foto: cambia el contenido de .avatar-frame por <img src="img/foto.jpg" alt="Marcos Miguel"> -->
+            <div class="avatar-frame"><div class="avatar-pixel" aria-hidden="true">MM</div><span class="avatar-caption">JUGADOR 01</span></div>
+            <div class="profile-data"><span class="data-label">USUARIO:</span><b>MARCOS MIGUEL</b><span class="data-label">CLASE:</span><b>DESARROLLADOR / CREADOR</b><span class="data-label">ESTADO:</span><b class="status-online">● DISPONIBLE</b><span class="data-label">MISIÓN:</span><b>HACERLO REAL_</b></div>
+          </div>
+          <div class="window-footer"><span>PERFIL.TXT · LISTO</span><span>v.2026</span></div>
+        </div>
+        <button class="floating-sticker sticker-cd" id="cdJingle" type="button" aria-label="Poner la cancioncita del CD"><span class="cd-disc" aria-hidden="true"><span></span></span><span class="cd-texto" aria-hidden="true">PLAY<br>A TUS<br>IDEAS</span><span class="cd-nota" aria-hidden="true">♪</span></button>
+        <div class="floating-sticker sticker-star" aria-hidden="true">★<small>MODO<br>CREATIVO</small></div>
+        <div class="pixel-spark spark-one" aria-hidden="true">✦</div><div class="pixel-spark spark-two" aria-hidden="true">✧</div>
+      </div>
+    </section>
+
+    <div class="ticker-zone" aria-hidden="true"><div class="ticker"><div class="ticker-track">
+      <div class="ticker-group"><span>✳ DESARROLLO WEB</span><b>★</b><span>SOFTWARE</span><b>★</b><span>CREACIÓN DIGITAL</span><b>★</b><span>AUTOMATIZACIÓN</span><b>★</b><span>APPS MÓVILES</span><b>★</b></div>
+      <div class="ticker-group"><span>✳ DESARROLLO WEB</span><b>★</b><span>SOFTWARE</span><b>★</b><span>CREACIÓN DIGITAL</span><b>★</b><span>AUTOMATIZACIÓN</span><b>★</b><span>APPS MÓVILES</span><b>★</b></div>
+    </div></div></div>
+
+    <section class="section wrap" id="sobre-mi">
+      <div class="section-title"><span class="section-no">01</span><div><p>CONÓCEME</p><h2>UN POCO SOBRE MÍ<span>...</span></h2></div></div>
+      <div class="about-grid">
+        <div class="about-card paper-card"><div class="card-top"><span>PERFIL.TXT</span><span aria-hidden="true">▣</span></div><div class="about-big" aria-hidden="true">MM<span>.</span></div><h3>Marcos Miguel</h3><p>Soy una persona apasionada por la tecnología, el desarrollo de software y la creación digital. Me gusta aprender, experimentar y transformar ideas en proyectos funcionales.</p><div class="stamp" aria-hidden="true">HECHO<br>CON<br>GANAS</div></div>
+        <div class="about-details"><p class="about-lead">No se trata solamente de escribir código. Se trata de imaginar algo, darle forma y hacerlo funcionar.</p><p>Disfruto explorar herramientas, resolver problemas y cuidar los detalles de cada proyecto. Mi camino combina desarrollo, creatividad y muchas ganas de seguir aprendiendo.</p><div class="traits"><span>✦ CREATIVIDAD</span><span>✦ CURIOSIDAD</span><span>✦ LÓGICA</span><span>✦ CONSTANCIA</span></div><div class="quote-box">“SIGUE CREANDO. SIGUE APRENDIENDO.”</div></div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="servicios"><div class="wrap">
+      <div class="section-title"><span class="section-no">02</span><div><p>LO QUE HAGO</p><h2>MIS SERVICIOS<span>_</span></h2></div></div>
+      <div class="service-grid">
+        <article class="service-card"><div class="service-head"><span>01 / WEB</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Desarrollo web</h3><p>Páginas profesionales, portafolios, landing pages y sistemas web adaptables a cualquier pantalla.</p><div class="service-tags">HTML · CSS · JAVASCRIPT</div></article>
+        <article class="service-card"><div class="service-head"><span>02 / CÓDIGO</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M7 10l3 2-3 2M12 15h5"/></svg></div><h3>Software y sistemas</h3><p>Aplicaciones, sistemas CRUD, bases de datos y herramientas para resolver necesidades reales.</p><div class="service-tags">C# · PHP · LARAVEL · MYSQL</div></article>
+        <article class="service-card"><div class="service-head"><span>03 / MÓVIL</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="7" y="2" width="10" height="20"/><path d="M11 18h2"/></svg></div><h3>Aplicaciones móviles</h3><p>Interfaces y prototipos móviles con navegación intuitiva y enfoque en la experiencia de usuario.</p><div class="service-tags">FLUTTER · DART</div></article>
+        <article class="service-card"><div class="service-head"><span>04 / INTEGRACIÓN</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="6" y="6" width="12" height="12"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h3>Integración y automatización</h3><p>Conexión entre herramientas, automatización de tareas y proyectos que integran software y hardware.</p><div class="service-tags">PYTHON · ESP32 · WEBSOCKET</div></article>
+        <article class="service-card"><div class="service-head"><span>05 / VIDEO</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="9" width="18" height="11"/><path d="M3 9l2-5 16 0-2 5M8 4l-2 5M13 4l-2 5M18 4l-2 5"/></svg></div><h3>Contenido audiovisual</h3><p>Edición y preparación de contenido para streaming, redes sociales y creadores digitales.</p><div class="service-tags">OBS STUDIO · CAPCUT</div></article>
+        <article class="service-card service-last"><div class="big-plus" aria-hidden="true">+</div><h3>¿Tienes una idea?</h3><p>Cuéntame qué quieres crear. Podemos aterrizar la idea y encontrar la mejor manera de desarrollarla.</p><a href="#contacto">PLATIQUEMOS ↗</a></article>
+      </div>
+    </div></section>
+
+    <section class="section wrap" id="proyectos">
+      <div class="section-title"><span class="section-no">03</span><div><p>PROYECTOS</p><h2>MI ZONA DE PROYECTOS<span>★</span></h2></div></div>
+      <p class="section-intro">Proyectos personales y académicos que forman parte de mi recorrido. Cada uno es una nueva experiencia y un nuevo nivel desbloqueado.</p>
+      <div class="tv-zona">
+        <div class="tv-columna">
+          <!-- Monitor hecho en Blender. Su pantalla muestra el proyecto elegido; las esquinas del vidrio están en js/main.js (VIDRIO). -->
+          <div class="tv" id="tv">
+            <img class="tv-cuerpo" src="img/monitor.webp" width="900" height="874" alt="" decoding="async">
+            <div class="tv-pantalla" id="tvPantalla" aria-hidden="true">
+              <div class="tv-canales" id="tvCanales"></div>
+              <canvas class="tv-ruido" id="tvRuido" width="120" height="90"></canvas>
+              <div class="tv-osd"><span id="tvOsd">CH 01</span><span class="tv-vivo">● PLAY</span></div>
+            </div>
+          </div>
+          <div class="tv-control" role="group" aria-label="Control del monitor">
+            <button class="tv-boton" id="tvAnterior" type="button" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <p class="tv-estado"><span id="tvEstado">CANAL 01</span> <span class="tv-total">/ 04</span></p>
+            <button class="tv-boton" id="tvSiguiente" type="button" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button class="btn btn-primary tv-abrir" id="tvAbrir" type="button">[ ABRIR ] ↗</button>
+          </div>
+        </div>
+        <div class="project-grid">
+          <article class="project-card" data-proyecto="1"><div class="project-image dashboard-art" aria-hidden="true"><div class="fake-app"><div class="fake-top">MI PANEL <span>— □ ×</span></div><div class="fake-body"><div class="fake-sidebar"><i></i><i></i><i></i><i></i></div><div class="fake-main"><b>INICIO</b><div class="fake-boxes"><i></i><i></i><i></i></div><div class="fake-lines"><i></i><i></i><i></i><i></i></div></div></div></div><span class="image-index">PROYECTO_001</span></div><div class="project-content"><div class="project-top"><span class="project-num" aria-hidden="true">01</span><div class="project-meta">SISTEMA WEB / PHP + MYSQL</div></div><h3>Sistema de gestión CRUD</h3><p>Aplicación web para registrar, consultar, actualizar y eliminar información desde una interfaz administrativa.</p><div class="project-tags"><span>LARAVEL</span><span>PHP</span><span>MYSQL</span></div><div class="project-bottom"><span class="project-tipo">ACADÉMICO / PRÁCTICA</span><button class="project-abrir" type="button">ABRIR <span aria-hidden="true">↗</span></button></div></div></article>
+          <article class="project-card" data-proyecto="2"><div class="project-image mobile-art" aria-hidden="true"><div class="retro-phone"><div class="phone-speaker"></div><div class="phone-screen"><div class="phone-time">09:41</div><div class="phone-widget"></div><div class="phone-widget short"></div><div class="phone-dock">●　●　●</div></div></div><span class="image-index">PROYECTO_002</span></div><div class="project-content"><div class="project-top"><span class="project-num" aria-hidden="true">02</span><div class="project-meta">APP MÓVIL / FLUTTER</div></div><h3>Experiencia móvil</h3><p>Exploración de interfaces y componentes para aplicaciones móviles, priorizando navegación clara y diseño adaptable.</p><div class="project-tags"><span>FLUTTER</span><span>DART</span><span>UI</span></div><div class="project-bottom"><span class="project-tipo">PROYECTO PERSONAL</span><button class="project-abrir" type="button">ABRIR <span aria-hidden="true">↗</span></button></div></div></article>
+          <article class="project-card" data-proyecto="3"><div class="project-image code-art" aria-hidden="true"><div class="terminal-box"><div class="terminal-head">C:\MM\TELEPORT_OBS <span>_ □ ×</span></div><pre><i>&gt;</i> conectando con OBS...
+<i>&gt;</i> websocket: <b>CONECTADO</b>
+<i>&gt;</i> fuente: "camara obs"
+<i>&gt;</i> estado: <b>LISTO_</b></pre></div><span class="image-index">PROYECTO_003</span></div><div class="project-content"><div class="project-top"><span class="project-num" aria-hidden="true">03</span><div class="project-meta">INTEGRACIÓN / C# + .NET</div></div><h3>Control e integración con OBS</h3><p>Aplicación experimental para comunicarse con OBS WebSocket y controlar elementos de una transmisión.</p><div class="project-tags"><span>C#</span><span>.NET</span><span>OBS</span></div><div class="project-bottom"><span class="project-tipo">EXPERIMENTO PERSONAL</span><button class="project-abrir" type="button">ABRIR <span aria-hidden="true">↗</span></button></div></div></article>
+          <article class="project-card" data-proyecto="4"><div class="project-image hardware-art" aria-hidden="true"><div class="retro-board"><div class="board-chip">ESP32</div><div class="board-reader">RFID</div><div class="board-light"></div><div class="board-trace"></div></div><span class="image-index">PROYECTO_004</span></div><div class="project-content"><div class="project-top"><span class="project-num" aria-hidden="true">04</span><div class="project-meta">IOT / HARDWARE</div></div><h3>Control de acceso RFID</h3><p>Prototipo de control de acceso que combina identificación RFID, microcontrolador y lógica de autorización.</p><div class="project-tags"><span>ESP32</span><span>RFID</span><span>ELECTRÓNICA</span></div><div class="project-bottom"><span class="project-tipo">PROYECTO ACADÉMICO</span><button class="project-abrir" type="button">ABRIR <span aria-hidden="true">↗</span></button></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="habilidades"><div class="wrap">
+      <div class="section-title"><span class="section-no">04</span><div><p>MI CAJA DE HERRAMIENTAS</p><h2>HERRAMIENTAS Y POWER-UPS<span>✦</span></h2></div></div>
+      <div class="skills-panel">
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true">▣</div><div><h3>DESARROLLO WEB</h3><div class="skill-list"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>Laravel</span></div></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true">⌘</div><div><h3>PROGRAMACIÓN</h3><div class="skill-list"><span>C#</span><span>Python</span><span>Dart</span><span>Flutter</span></div></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true">▤</div><div><h3>HERRAMIENTAS Y DATOS</h3><div class="skill-list"><span>MySQL</span><span>Git</span><span>OBS Studio</span><span>CapCut</span></div></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true">⌬</div><div><h3>TECNOLOGÍA E INTEGRACIÓN</h3><div class="skill-list"><span>ESP32</span><span>RFID</span><span>WebSocket</span><span>APIs</span></div></div></div>
+      </div>
+    </div></section>
+
+    <section class="section wrap process-section" id="proceso"><div class="section-title"><span class="section-no">05</span><div><p>PASO A PASO</p><h2>ASÍ TRABAJO<span>↗</span></h2></div></div><div class="process-grid">
+      <div class="process-step"><span>NIVEL 01</span><b aria-hidden="true">01</b><h3>Escuchar</h3><p>Conocer tu idea, objetivos y necesidades.</p></div><div class="process-step"><span>NIVEL 02</span><b aria-hidden="true">02</b><h3>Planificar</h3><p>Definir alcance, estructura y prioridades.</p></div><div class="process-step"><span>NIVEL 03</span><b aria-hidden="true">03</b><h3>Construir</h3><p>Desarrollar, probar y mejorar la solución.</p></div><div class="process-step"><span>NIVEL 04</span><b aria-hidden="true">04</b><h3>Entregar</h3><p>Presentar el resultado y próximos pasos.</p></div>
+    </div></section>
+
+    <section class="contact-section" id="contacto"><div class="wrap contact-inner">
+      <div class="contact-window"><div class="window-title"><span aria-hidden="true">● ● ●</span><b>NUEVO_MENSAJE.exe</b><span aria-hidden="true">_ □ ×</span></div><div class="contact-content">
+        <p class="tiny-label">TIENES UNA NUEVA MISIÓN</p>
+        <h2>¿CREAMOS<br>ALGO <span>INCREÍBLE?</span></h2>
+        <p>Si tienes una idea, un proyecto o simplemente quieres conectar, escríbeme.</p>
+        <div class="contact-buttons">
+          <a class="btn btn-primary" data-contacto="whatsapp" href="#contacto">[ ESCRIBIRME POR WHATSAPP ] ↗</a>
+          <a class="btn btn-secondary" data-contacto="correo" href="#contacto">[ CORREO ]</a>
+        </div>
+        <div class="contact-datos">
+          <span>WhatsApp: <b data-contacto-texto="whatsapp">pendiente</b></span>
+          <span>Correo: <b data-contacto-texto="correo">pendiente</b></span>
+        </div>
+        <div class="social-links"><a data-contacto="github" href="#contacto">GITHUB ↗</a><a data-contacto="linkedin" href="#contacto">LINKEDIN ↗</a></div>
+      </div></div>
+      <div class="contact-side"><div class="pixel-heart" aria-hidden="true">♥</div><span>¡GRACIAS POR LA VISITA!</span><small>FIN DE LA TRANSMISIÓN_</small></div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="logo" href="#inicio"><span class="logo-icon" aria-hidden="true">M</span><span>MM<span class="pixel-dot">.</span><small>SITIO PERSONAL</small></span></a><p>Hecho con código, café y nostalgia.</p><a href="#inicio">VOLVER ARRIBA ↑</a><small>© <span id="year">2026</span> MARCOS MIGUEL — MM.exe</small></div></footer>
+  <!-- Ventana de proyecto: la llena js/main.js con la tarjeta elegida y el bloque PROYECTOS -->
+  <dialog class="ventana-proyecto" id="ventanaProyecto" aria-labelledby="vpTitulo">
+    <div class="window-title vp-barra"><span aria-hidden="true">● ● ●</span><b id="vpArchivo">PROYECTO_001.exe</b><button class="vp-cerrar" id="vpCerrar" type="button" aria-label="Cerrar ventana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="vp-cuerpo">
+      <div class="vp-arte" id="vpArte"></div>
+      <div class="vp-info">
+        <p class="vp-meta" id="vpMeta"></p>
+        <h3 class="vp-titulo" id="vpTitulo"></h3>
+        <p class="vp-texto" id="vpTexto"></p>
+        <div class="vp-detalle" id="vpDetalle" hidden></div>
+        <div class="vp-tags" id="vpTags"></div>
+        <div class="vp-enlaces" id="vpEnlaces" hidden><a class="btn btn-primary" id="vpDemo" href="#proyectos" target="_blank" rel="noopener">[ VER DEMO ] ↗</a><a class="btn btn-secondary" id="vpRepo" href="#proyectos" target="_blank" rel="noopener">[ CÓDIGO ] ↗</a></div>
+        <p class="vp-tipo" id="vpTipo"></p>
+      </div>
+    </div>
+    <div class="vp-pie"><button class="vp-nav" id="vpAnterior" type="button"><span aria-hidden="true">◀</span> ANTERIOR</button><span class="vp-cuenta" id="vpCuenta">1 / 4</span><button class="vp-nav" id="vpSiguiente" type="button">SIGUIENTE <span aria-hidden="true">▶</span></button></div>
+  </dialog>
+  <!-- Barra de tareas: solo en celular. Inicio abre el menú; en medio, la sección en la que vas; a la derecha, sonido y hora. -->
+  <div class="barra-tareas" id="barraTareas">
+    <button class="bt-boton bt-inicio" id="btInicio" type="button" aria-expanded="false" aria-controls="menuInicio"><span class="logo-icon" aria-hidden="true">M</span>INICIO</button>
+    <a class="bt-boton bt-ventana" id="btVentana" href="#inicio"><span class="bt-ventana-ico" aria-hidden="true"></span><span id="btVentanaTexto">PORTADA.exe</span></a>
+    <div class="bt-bandeja">
+      <button class="bt-sonido" type="button" data-sonido-toggle aria-pressed="false" aria-label="Sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="onda" d="M16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10"/><path class="tache" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+      <span class="bt-reloj" id="btReloj" aria-hidden="true">--:--</span>
+    </div>
+  </div>
+  <nav class="menu-inicio" id="menuInicio" aria-label="Menú de inicio" hidden>
+    <div class="mi-franja" aria-hidden="true"><span>MM.exe</span></div>
+    <div class="mi-lista">
+      <a href="#sobre-mi"><b>01</b>Sobre mí</a>
+      <a href="#servicios"><b>02</b>Servicios</a>
+      <a href="#proyectos"><b>03</b>Proyectos</a>
+      <a href="#habilidades"><b>04</b>Herramientas</a>
+      <a href="#proceso"><b>05</b>Así trabajo</a>
+      <a href="#contacto"><b>06</b>Contacto</a>
+      <span class="mi-sep" aria-hidden="true"></span>
+      <button type="button" id="miSonido" aria-pressed="false"><b aria-hidden="true">♪</b>Sonido: <span id="miSonidoTexto">apagado</span></button>
+      <button type="button" id="miProtector"><b aria-hidden="true">✦</b>Protector de pantalla</button>
+      <a href="#inicio"><b aria-hidden="true">↑</b>Volver arriba</a>
+    </div>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Paletas para comparar (temporal): cuando elijas una, se deja fija en css/styles.css y se borra este bloque. -->
+  <div class="paletas" id="paletas" role="group" aria-label="Probar paletas de color">
+    <button class="paletas-abrir" id="paletasAbrir" type="button" aria-expanded="true" aria-controls="paletasLista" aria-label="Ocultar paletas" title="Paletas"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="var(--pink)"/><rect x="9" y="1" width="6" height="6" fill="var(--cyan)"/><rect x="1" y="9" width="6" height="6" fill="var(--lime)"/><rect x="9" y="9" width="6" height="6" fill="var(--cream)"/></svg><span>PALETA</span></button>
+    <div class="paletas-lista" id="paletasLista">
+      <button type="button" data-paleta="actual" aria-pressed="true" title="Actual: morado, rosa, cian y lima"><i style="--m1:#17151d;--m2:#e8ddc5;--m3:#f28ab9;--m4:#80d6d1" aria-hidden="true"></i>Actual</button>
+      <button type="button" data-paleta="a" aria-pressed="false" title="Sobria: morado con un solo acento rosa"><i style="--m1:#17151d;--m2:#e8ddc5;--m3:#f28ab9;--m4:#cbbfa9" aria-hidden="true"></i>Sobria</button>
+      <button type="button" data-paleta="b" aria-pressed="false" title="Ámbar de terminal: café oscuro, ámbar y verde agua"><i style="--m1:#16130f;--m2:#ebdfc6;--m3:#f2a541;--m4:#7cc7b5" aria-hidden="true"></i>Ámbar</button>
+      <button type="button" data-paleta="c" aria-pressed="false" title="Fósforo verde: verde de monitor viejo con toque rosa"><i style="--m1:#0f1411;--m2:#e6dfc9;--m3:#9be28a;--m4:#f29cc2" aria-hidden="true"></i>Fósforo</button>
+      <button type="button" data-paleta="d" aria-pressed="false" title="Azul marino: coral, azul claro y amarillo"><i style="--m1:#0f1626;--m2:#e9e2d2;--m3:#ff8c7a;--m4:#8fb8ff" aria-hidden="true"></i>Marino</button>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>
