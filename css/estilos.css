@@ -213,6 +213,24 @@ html.con-pausa { overflow: hidden; }
   background: radial-gradient(70% 60% at 50% 40%, rgba(124, 77, 255, .22), transparent 70%), repeating-linear-gradient(0deg, rgba(237, 236, 244, .04) 0 1px, transparent 1px 4px), var(--panel-2); }
 .ficha-foto img { width: 100%; height: 100%; object-fit: cover; }
 .ficha-foto .mm { width: 44%; color: rgba(237, 236, 244, .85); }
+/* Foto: escaneo al aparecer y luz de contorno que pasa de morado a azul. Las clases las pone js/main.js (no con animaciones reducidas). */
+.ficha-foto { position: relative; isolation: isolate; }
+.foto-aura { position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen; isolation: isolate; filter: brightness(1.9) saturate(1.5); }
+.foto-aura img { filter: grayscale(1) brightness(.9) contrast(5); }  /* solo deja la luz de contorno */
+.foto-aura::after { content: ""; position: absolute; inset: 0; mix-blend-mode: multiply; background: linear-gradient(115deg, #7c4dff 0%, #3ecbff 30%, #7c4dff 55%, #b06bff 75%, #3ecbff 100%); background-size: 300% 300%; animation: foto-rgb 7s linear infinite paused; }
+.ficha-foto.viva .foto-aura::after { animation-play-state: running; }
+.ficha.viva { animation: ficha-luz 7s linear infinite; }
+.ficha-foto.con-efecto::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .2) 0 1px, transparent 1px 3px); }
+.foto-barrido { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transform: translateY(-100%); mix-blend-mode: screen;
+  background: linear-gradient(to bottom, transparent 0, rgba(62, 203, 255, 0) 82%, rgba(62, 203, 255, .28) 97%, #8fe3ff 99.4%, transparent 100%); }
+.ficha-foto.escanea .foto-barrido { animation: foto-barrer 1.25s cubic-bezier(.45, .05, .35, 1) 1; }
+.ficha-foto.por-cargar > img, .ficha-foto.por-cargar .foto-aura { clip-path: inset(0 0 100% 0); }
+.ficha-foto.por-cargar.escanea > img, .ficha-foto.por-cargar.escanea .foto-aura { animation: foto-revelar 1.25s cubic-bezier(.45, .05, .35, 1) forwards; }
+@keyframes foto-barrer { 0% { opacity: 1; transform: translateY(-100%); } 92% { opacity: 1; } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes foto-revelar { to { clip-path: inset(0 0 0 0); } }
+@keyframes foto-rgb { to { background-position: 300% 50%; } }
+@keyframes ficha-luz { 0%, 100% { box-shadow: 0 0 0 1px rgba(124, 77, 255, .35), 0 18px 60px -20px rgba(124, 77, 255, .55); }
+  50% { box-shadow: 0 0 0 1px rgba(62, 203, 255, .35), 0 18px 60px -20px rgba(62, 203, 255, .5); } }
 .ficha-datos { display: grid; margin-top: 14px; }
 .ficha-datos div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 4px; border-top: 1px dashed var(--linea-2); }
 .ficha-datos dt { font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--texto-3); }

@@ -1011,6 +1011,32 @@
     $$("main .ceja").forEach((c) => ioD.observe(c));
   }
 
+  // ===== Foto de la ficha: escaneo al aparecer (y cada 8 s) y luz de contorno morada y azul mientras se ve =====
+  (() => {
+    const foto = $(".ficha-foto");
+    if (quieto || !foto || !$(".foto-barrido", foto) || !("IntersectionObserver" in window)) return;
+    const ficha = foto.closest(".ficha");
+    foto.classList.add("con-efecto", "por-cargar");
+    const escanear = () => { foto.classList.remove("escanea"); void foto.offsetWidth; foto.classList.add("escanea"); };
+    $(".foto-barrido", foto).addEventListener("animationend", () => foto.classList.remove("escanea", "por-cargar"));
+    let primera = true, cada = 0;
+    new IntersectionObserver(([e]) => {
+      foto.classList.toggle("viva", e.isIntersecting);
+      if (ficha) ficha.classList.toggle("viva", e.isIntersecting);
+      clearInterval(cada);
+      if (!e.isIntersecting) return;
+      if (primera) {
+        primera = false;
+        setTimeout(escanear, 250);
+        setTimeout(() => foto.classList.remove("por-cargar"), 2200);  // seguro: la foto nunca se queda escondida
+      }
+      cada = setInterval(escanear, 8000);
+    }, { threshold: .45 }).observe(foto);
+    const otraVez = () => { if (!foto.classList.contains("por-cargar")) escanear(); };
+    foto.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") otraVez(); });
+    foto.addEventListener("pointerdown", otraVez);
+  })();
+
   // ===== Con mouse: luz que sigue al cursor, paneles que se inclinan y botones con imán =====
   if (!quieto && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     $$(".consola, .ficha, .nivel, .inventario, .estudio, .flujo, .donde, .contacto-caja, .ejemplo-ventana").forEach((el) => el.classList.add("foco"));
