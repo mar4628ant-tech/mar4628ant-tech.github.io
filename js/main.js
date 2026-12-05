@@ -30,7 +30,7 @@
   // captura: imagen en img/ (reemplaza el dibujo). demo y repo: enlaces completos. Lo vacío no se muestra.
   const PROYECTOS = {
     zorya:     { captura: "", demo: "", repo: "" },  // Zorya, asistente de voz (ya tiene foto)
-    oficina:   { captura: "", demo: "", repo: "" },  // Oficina de agentes en vivo
+    oficina:   { captura: "", demo: "", repo: "" },  // Oficina viva, estilo Sims (ya tiene foto)
     tostadero: { captura: "", demo: "ejemplos/tostadero/index.html", repo: "" },  // ya tiene foto
     monitor:   { captura: "", demo: "", repo: "" },  // Monitor MM-14 (ya tiene foto)
     obs:       { captura: "", demo: "", repo: "" },  // Control de OBS (C#)
@@ -369,10 +369,14 @@
       $$(".nivel", bloque).forEach((n) => n.classList.toggle("activo", n.id === tab.getAttribute("aria-controls")));
     }, true);
   });
-  // Webs de ejemplo en celular y tableta: el CSS las pone en un carrusel de lado; aquí, las flechas, los puntos y «1 de 4»
-  const carril = $(".niveles-ejemplos .niveles-paneles"), carrusel = $(".carrusel-control");
-  if (carril && carrusel) {
-    const tarjetas = $$(".nivel", carril), puntos = $$(".carrusel-puntos i", carrusel), num = $(".carrusel-num b", carrusel);
+  // Proyectos y webs de ejemplo en celular y tableta: el CSS los pone en un carrusel de lado; aquí, las flechas, los puntos y «1 de 8»
+  $$(".niveles").forEach((bloque) => {
+    const carril = $(".niveles-paneles", bloque), carrusel = $(".carrusel-control", bloque);
+    if (!carril || !carrusel) return;
+    const tarjetas = $$(".nivel", carril), num = $(".carrusel-num", carrusel), cifra = document.createElement("b");
+    const puntos = tarjetas.map(() => document.createElement("i"));
+    $(".carrusel-puntos", carrusel).replaceChildren(...puntos);
+    num.replaceChildren(cifra, " de " + tarjetas.length);
     const [btnAntes, btnDespues] = $$(".carrusel-btn", carrusel);
     let pedido = 0;
     // Las que se ven al menos en un 60 % (en tableta caben dos)
@@ -385,7 +389,7 @@
       if (getComputedStyle(carril).display !== "flex") return;   // en PC no hay carrusel
       const v = visibles(), primero = v.length ? v[0] : 0, ultimo = v.length ? v[v.length - 1] : primero;
       puntos.forEach((p, i) => p.classList.toggle("activo", v.includes(i)));
-      num.textContent = primero === ultimo ? primero + 1 : primero + 1 + "–" + (ultimo + 1);
+      cifra.textContent = primero === ultimo ? primero + 1 : primero + 1 + "–" + (ultimo + 1);
       const fin = carril.scrollWidth - carril.clientWidth;
       btnAntes.disabled = carril.scrollLeft <= 2;
       btnDespues.disabled = carril.scrollLeft >= fin - 2;
@@ -401,7 +405,7 @@
       carril.scrollTo({ left: tarjetas[destino].offsetLeft - tarjetas[0].offsetLeft, behavior: document.documentElement.classList.contains("quieto") ? "auto" : "smooth" });
     }));
     marcar();
-  }
+  });
   $$(".nivel[data-proyecto]").forEach((n) => {
     const datos = PROYECTOS[n.dataset.proyecto] || {};
     const nombre = $("h3", n).textContent;
@@ -564,7 +568,7 @@
   });
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     let tPaso = 0, encima = null;
-    const VIVOS = '.btn, .enlaces a, [role="tab"], #slots button, .escenas button, .equipo-pc, .equipo-cel, .canal, .redes a, .sonido-btn, .marca, .pausa-sonido, .flujo-chips button, .donde-opciones button, .previa-modos button';
+    const VIVOS = '.btn, .enlaces a, [role="tab"], #slots button, .escenas button, a.equipo-pc, a.equipo-cel, .canal, .redes a, .sonido-btn, .marca, .pausa-sonido, .flujo-chips button, .donde-opciones button, .previa-modos button';
     document.addEventListener("pointerover", (e) => {
       const el = e.target.closest(VIVOS);
       if (!el || el === encima) return;
@@ -1010,10 +1014,8 @@
 
   // ===== Aparecer al hacer scroll y etiquetas que se descifran =====
   if (!quieto && "IntersectionObserver" in window) {
-    // En celular y tableta, Proyectos mide unas 2000 px: ahí aparece tarjeta por tarjeta, no el bloque entero.
-    // Webs de ejemplo es un carrusel de lado: aparece entero (sus tarjetas fuera de la pantalla nunca «asoman»).
-    const angosta = matchMedia("(max-width: 899px)").matches;
-    const bloques = $$(".cabeza, .sobre-grid .ficha, .sobre-texto, " + (angosta ? ".niveles:not(.niveles-ejemplos) .niveles-paneles > *, .niveles-ejemplos" : ".niveles") + ", .ejemplos-cabeza, .flujo, .donde, .principios > .mini, .inventario, .estudio, .canales, .pasos-titulo, .contacto-caja");
+    // Proyectos y Webs de ejemplo aparecen enteros: en celular son carruseles de lado y sus tarjetas fuera de la pantalla nunca «asoman»
+    const bloques = $$(".cabeza, .sobre-grid .ficha, .sobre-texto, .niveles, .ejemplos-cabeza, .flujo, .donde, .principios > .mini, .inventario, .estudio, .canales, .pasos-titulo, .contacto-caja");
     bloques.forEach((el) => el.classList.add("revela"));
     $$(".filas, .pasos, .principios-lista, .atributos").forEach((l) => {
       Array.from(l.children).forEach((c, i) => { c.classList.add("revela"); c.style.setProperty("--d", Math.min(i, 6) * 90 + "ms"); });

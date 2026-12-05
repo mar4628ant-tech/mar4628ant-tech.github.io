@@ -235,7 +235,7 @@
         <div class="niveles">
           <div class="niveles-lista" role="tablist" aria-label="Proyectos" aria-orientation="vertical">
             <button type="button" role="tab" id="pt-zorya" aria-controls="pp-zorya" aria-selected="true"><span class="nv-tipo">IA local</span><span class="nv-nombre">Zorya, asistente de voz</span><span class="nv-pila">Python · Ollama · Whisper</span></button>
-            <button type="button" role="tab" id="pt-oficina" aria-controls="pp-oficina" aria-selected="false" tabindex="-1"><span class="nv-tipo">Herramienta</span><span class="nv-nombre">Oficina de agentes en vivo</span><span class="nv-pila">Python · Node.js</span></button>
+            <button type="button" role="tab" id="pt-oficina" aria-controls="pp-oficina" aria-selected="false" tabindex="-1"><span class="nv-tipo">Herramienta</span><span class="nv-nombre">Oficina viva, estilo Sims</span><span class="nv-pila">Node.js · three.js</span></button>
             <button type="button" role="tab" id="pt-tostadero" aria-controls="pp-tostadero" aria-selected="false" tabindex="-1"><span class="nv-tipo">Web</span><span class="nv-nombre">Tostadero, sitio de cafetería</span><span class="nv-pila">HTML · CSS · JavaScript</span></button>
             <button type="button" role="tab" id="pt-monitor" aria-controls="pp-monitor" aria-selected="false" tabindex="-1"><span class="nv-tipo">3D</span><span class="nv-nombre">Monitor MM-14</span><span class="nv-pila">Blender · Python</span></button>
             <button type="button" role="tab" id="pt-obs" aria-controls="pp-obs" aria-selected="false" tabindex="-1"><span class="nv-tipo">Integración</span><span class="nv-nombre">Control de OBS</span><span class="nv-pila">C# · .NET · WebSocket</span></button>
@@ -256,23 +256,12 @@
               </div>
             </article>
             <article class="nivel" id="pp-oficina" role="tabpanel" aria-labelledby="pt-oficina" data-proyecto="oficina">
-              <div class="nivel-arte">
-                <svg viewBox="0 0 400 250" aria-hidden="true">
-                  <path class="a-trazo" d="M20 176h360"/>
-                  <path class="a-trazo" d="M20 190h360" stroke-dasharray="6 8"/>
-                  <rect class="a-borde" x="34" y="94" width="74" height="70" rx="6"/><circle class="a-acento-c" cx="71" cy="118" r="9"/><rect class="a-linea" x="46" y="140" width="50" height="7" rx="3"/>
-                  <rect class="a-borde" x="128" y="94" width="74" height="70" rx="6"/><circle class="a-azul" cx="165" cy="118" r="9"/><rect class="a-linea" x="140" y="140" width="50" height="7" rx="3"/>
-                  <rect class="a-borde" x="222" y="94" width="74" height="70" rx="6"/><circle class="a-suave" cx="259" cy="118" r="9"/><rect class="a-linea" x="234" y="140" width="50" height="7" rx="3"/>
-                  <rect class="a-borde" x="316" y="94" width="54" height="70" rx="6"/><circle class="a-acento-c" cx="343" cy="118" r="9"/>
-                  <rect class="a-acento" x="40" y="58" width="44" height="14" rx="2"/><rect class="a-suave" x="92" y="58" width="44" height="14" rx="2"/><rect class="a-suave" x="144" y="58" width="44" height="14" rx="2"/><rect class="a-azul" x="196" y="58" width="44" height="14" rx="2"/><rect class="a-suave" x="248" y="58" width="44" height="14" rx="2"/>
-                  <text class="a-texto" x="34" y="218">trabajando · espera · libre</text>
-                </svg>
-              </div>
+              <div class="nivel-arte foto"><img src="img/oficina-viva.webp" width="1200" height="750" loading="lazy" alt="Oficina viva: oficina en 3D de noche, con personajes en sus escritorios, uno con un aviso y dos en la sala de juntas (datos de ejemplo)"></div>
               <div class="nivel-info">
                 <p class="nv-tipo">Herramienta · Proyecto personal</p>
-                <h3>Oficina de agentes en vivo</h3>
-                <p>Vista en vivo de agentes de IA trabajando: quién está libre, trabajando o esperando permiso, como una línea de producción. Hay dos versiones: Pixel Office (Node.js, pixel art y 3D) y Oficina Segura (Python sin dependencias, con 21 pruebas). Los avisos salen de scripts locales que no llaman a ningún modelo.</p>
-                <ul class="etiquetas"><li>Python</li><li>Node.js</li><li>Server-Sent Events</li><li>Canvas</li></ul>
+                <h3>Oficina viva</h3>
+                <p>Una oficina en 3D, estilo Sims, donde cada sesión de Claude Code es un personaje: trabaja en su escritorio, sale a pasear cuando está libre y avisa cuando necesita tu permiso. Cuenta las horas por proyecto y se puede mirar desde el celular. Hay otra versión en Python sin dependencias: Oficina Segura, con 21 pruebas.</p>
+                <ul class="etiquetas"><li>Node.js</li><li>three.js</li><li>Server-Sent Events</li><li>Python</li></ul>
                 <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
               </div>
             </article>
@@ -286,8 +275,7 @@
                 <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
               </div>
             </article>
-            <p class="mas-titulo mini">Más proyectos</p>
-            <article class="nivel secundario" id="pp-monitor" role="tabpanel" aria-labelledby="pt-monitor" data-proyecto="monitor">
+            <article class="nivel" id="pp-monitor" role="tabpanel" aria-labelledby="pt-monitor" data-proyecto="monitor">
               <div class="nivel-arte foto contener"><img src="img/monitor-mm14.webp" width="900" height="874" loading="lazy" alt="Render de un monitor CRT color crema hecho en Blender"></div>
               <div class="nivel-info">
                 <p class="nv-tipo">3D · Proyecto personal</p>
@@ -297,7 +285,7 @@
                 <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
               </div>
             </article>
-            <article class="nivel secundario" id="pp-obs" role="tabpanel" aria-labelledby="pt-obs" data-proyecto="obs">
+            <article class="nivel" id="pp-obs" role="tabpanel" aria-labelledby="pt-obs" data-proyecto="obs">
               <div class="nivel-arte">
                 <svg viewBox="0 0 400 250" aria-hidden="true">
                   <rect class="a-borde" x="30" y="30" width="340" height="190" rx="8"/>
@@ -319,7 +307,7 @@
                 <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
               </div>
             </article>
-            <article class="nivel secundario" id="pp-rfid" role="tabpanel" aria-labelledby="pt-rfid" data-proyecto="rfid">
+            <article class="nivel" id="pp-rfid" role="tabpanel" aria-labelledby="pt-rfid" data-proyecto="rfid">
               <div class="nivel-arte">
                 <svg viewBox="0 0 400 250" aria-hidden="true">
                   <rect class="a-borde" x="40" y="72" width="128" height="82" rx="10"/>
@@ -341,7 +329,7 @@
                 <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
               </div>
             </article>
-            <article class="nivel secundario" id="pp-movil" role="tabpanel" aria-labelledby="pt-movil" data-proyecto="movil">
+            <article class="nivel" id="pp-movil" role="tabpanel" aria-labelledby="pt-movil" data-proyecto="movil">
               <div class="nivel-arte">
                 <svg viewBox="0 0 400 250" aria-hidden="true">
                   <rect class="a-borde" x="92" y="22" width="104" height="206" rx="16"/>
@@ -364,7 +352,7 @@
                 <p class="nv-enlaces" hidden><a class="btn btn-chico" data-enlace="demo" href="#">Ver demo ↗</a><a class="btn btn-chico btn-borde" data-enlace="repo" href="#">Código ↗</a></p>
               </div>
             </article>
-            <article class="nivel secundario" id="pp-crud" role="tabpanel" aria-labelledby="pt-crud" data-proyecto="crud">
+            <article class="nivel" id="pp-crud" role="tabpanel" aria-labelledby="pt-crud" data-proyecto="crud">
               <div class="nivel-arte">
                 <svg viewBox="0 0 400 250" aria-hidden="true">
                   <rect class="a-borde" x="30" y="30" width="340" height="190" rx="8"/>
@@ -390,12 +378,17 @@
               </div>
             </article>
           </div>
+          <div class="carrusel-control">
+            <button class="carrusel-btn" type="button" data-dir="-1" aria-label="Proyecto anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <p class="carrusel-pos"><span class="carrusel-puntos" aria-hidden="true"></span><span class="carrusel-num"><b>1</b> de 8</span></p>
+            <button class="carrusel-btn" type="button" data-dir="1" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
         </div>
 
         <div class="ejemplos" aria-labelledby="tEjemplos">
           <div class="ejemplos-cabeza">
             <h3 id="tEjemplos">Webs de ejemplo</h3>
-            <p>Negocios inventados para mostrar estilos distintos. Ábrelas: se usan en PC y en celular.</p>
+            <p>Negocios inventados para mostrar estilos distintos, y la página de Portón, un producto propio. Ábrelas: se usan en PC y en celular.</p>
           </div>
           <!-- Mismo modelo que Proyectos: en PC, la lista a la izquierda y una web a la vez; en celular y tableta, un carrusel
                que se desliza de lado (.carrusel-control solo se ve ahí).
@@ -406,6 +399,7 @@
               <button type="button" role="tab" id="et-barberia" aria-controls="ep-barberia" aria-selected="false" tabindex="-1"><span class="nv-tipo">Barbería</span><span class="nv-nombre">Barbería El Tranvía</span><span class="nv-pila">Clásico oscuro</span></button>
               <button type="button" role="tab" id="et-taller" aria-controls="ep-taller" aria-selected="false" tabindex="-1"><span class="nv-tipo">Taller mecánico</span><span class="nv-nombre">Taller Cuatro Tiempos</span><span class="nv-pila">Ficha técnica</span></button>
               <button type="button" role="tab" id="et-retro" aria-controls="ep-retro" aria-selected="false" tabindex="-1"><span class="nv-tipo">Portafolio</span><span class="nv-nombre">MM.exe</span><span class="nv-pila">Escritorio de los 90</span></button>
+              <button type="button" role="tab" id="et-porton" aria-controls="ep-porton" aria-selected="false" tabindex="-1"><span class="nv-tipo">Producto</span><span class="nv-nombre">Portón</span><span class="nv-pila">Verde y fucsia</span></button>
             </div>
 
             <div class="niveles-paneles">
@@ -477,10 +471,26 @@
                   <p class="nv-enlaces"><a class="btn btn-chico" href="ejemplos/retro/index.html" data-modo="pc" target="_blank" rel="noopener">Abrir ejemplo <span aria-hidden="true">↗</span></a><a class="btn btn-chico btn-borde ver-cel" href="ejemplos/retro/index.html" data-modo="celular" target="_blank" rel="noopener">Ver en celular</a></p>
                 </div>
               </article>
+              <!-- Portón va solo en capturas, sin enlace: la página real está en uso y lleva un número de WhatsApp (decisión del 5 de diciembre) -->
+              <article class="nivel" id="ep-porton" role="tabpanel" aria-labelledby="et-porton">
+                <div class="nivel-arte equipos sin-enlace">
+                  <div class="equipo-pc">
+                    <span class="equipo-pantalla"><img src="img/ej-porton.webp" width="960" height="600" loading="lazy" alt="Portón en PC: portada con una conversación de WhatsApp de ejemplo y el calendario de una cabaña"></span>
+                    <span class="equipo-base" aria-hidden="true"></span>
+                  </div>
+                  <div class="equipo-cel"><img src="img/ej-porton-cel.webp" width="390" height="844" loading="lazy" alt="Portón en celular: portada y botón para apartar lugar"></div>
+                </div>
+                <div class="nivel-info">
+                  <p class="nv-tipo">Producto · verde y fucsia</p>
+                  <h4>Portón</h4>
+                  <p>Página para validar Portón, un asistente de WhatsApp para anfitriones de cabañas: contesta, aparta fechas y cobra el anticipo. Junta la lista de espera del piloto.</p>
+                  <p class="nv-nota">Aquí solo en capturas: la página real está en uso.</p>
+                </div>
+              </article>
             </div>
             <div class="carrusel-control">
               <button class="carrusel-btn" type="button" data-dir="-1" aria-label="Web anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <p class="carrusel-pos"><span class="carrusel-puntos" aria-hidden="true"><i class="activo"></i><i></i><i></i><i></i></span><span class="carrusel-num"><b>1</b> de 4</span></p>
+              <p class="carrusel-pos"><span class="carrusel-puntos" aria-hidden="true"></span><span class="carrusel-num"><b>1</b> de 5</span></p>
               <button class="carrusel-btn" type="button" data-dir="1" aria-label="Web siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
           </div>
