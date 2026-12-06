@@ -142,21 +142,20 @@
           </div>
 
           <div class="modo" id="modoDev" role="tabpanel" aria-labelledby="tabDev">
-            <div class="editor-tab"><span>acceso.ino</span><span class="tenue">ESP32 · RFID</span></div>
-            <div class="codigo" role="img" aria-label="Fragmento de código del control de acceso con ESP32 y RFID">
-              <div class="l"><i>1</i><span class="c">// ESP32 + RFID: control de acceso</span></div>
-              <div class="l"><i>2</i><span class="k">void</span> <span class="f">loop</span>() {</div>
-              <div class="l"><i>3</i>  String uid = <span class="f">leerTarjeta</span>();</div>
-              <div class="l"><i>4</i>  <span class="k">if</span> (uid == <span class="s">""</span>) <span class="k">return</span>;</div>
-              <div class="l"><i>5</i>  <span class="k">if</span> (<span class="f">autorizada</span>(uid)) {</div>
-              <div class="l"><i>6</i>    <span class="f">abrirPuerta</span>(<span class="n">3000</span>);</div>
-              <div class="l"><i>7</i>    <span class="f">registrar</span>(uid, <span class="s">"ENTRADA"</span>);</div>
-              <div class="l"><i>8</i>  } <span class="k">else</span> {</div>
-              <div class="l"><i>9</i>    <span class="f">alarma</span>();</div>
-              <div class="l"><i>10</i>  }</div>
-              <div class="l"><i>11</i>}<b class="cursor"></b></div>
+            <div class="editor-tab"><span>hook.js</span><span class="tenue">Node.js · Oficina viva</span></div>
+            <div class="codigo" role="img" aria-label="Fragmento de código de la Oficina viva: cada evento de Claude Code cambia el estado de su personaje">
+              <div class="l"><i>1</i><span class="c">// Evento de Claude Code → estado</span></div>
+              <div class="l"><i>2</i><span class="k">const</span> MAP = {</div>
+              <div class="l"><i>3</i>  SessionStart: <span class="s">"idle"</span>,</div>
+              <div class="l"><i>4</i>  UserPromptSubmit: <span class="s">"working"</span>,</div>
+              <div class="l"><i>5</i>  PreToolUse: <span class="s">"working"</span>,</div>
+              <div class="l"><i>6</i>  Stop: <span class="s">"idle"</span>,</div>
+              <div class="l"><i>7</i>  SessionEnd: <span class="s">"offline"</span>,</div>
+              <div class="l"><i>8</i>};</div>
+              <div class="l"><i>9</i><span class="k">const</span> s = MAP[ev.hook_event_name];</div>
+              <div class="l"><i>10</i><span class="k">if</span> (s) <span class="f">post</span>({ agent, state: s });<b class="cursor"></b></div>
             </div>
-            <p class="consola-pie"><span class="ok">✓</span> Compilado sin errores</p>
+            <p class="consola-pie"><span class="ok">✓</span> La oficina se actualiza en vivo</p>
           </div>
 
           <div class="modo" id="modoIa" role="tabpanel" aria-labelledby="tabIa" hidden>
